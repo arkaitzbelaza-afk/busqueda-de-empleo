@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enviar tu CV por correo electrónico · Competencias Digitales para el Empleo</title>
+<style>
+:root {
+  --primary:#2563eb; --primary-dark:#1d4ed8; --primary-light:#eff6ff;
+  --secondary:#10b981; --secondary-light:#ecfdf5;
+  --warning:#f59e0b; --warning-light:#fffbeb;
+  --danger:#ef4444; --danger-light:#fef2f2;
+  --text:#1e293b; --muted:#64748b; --border:#e2e8f0;
+  --bg:#f1f5f9; --white:#fff;
+  --shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -1px rgba(0,0,0,.06);
+  --shadow-lg:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -2px rgba(0,0,0,.05);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+
+/* ── HEADER ── */
+.app-header{background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 60%,#3b82f6 100%);color:#fff;padding:2.2rem 1rem 1.8rem;text-align:center;position:relative;overflow:hidden}
+.app-header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 80%,rgba(255,255,255,.06) 0%,transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(255,255,255,.08) 0%,transparent 60%)}
+.app-header h1{font-size:1.75rem;font-weight:800;position:relative;letter-spacing:-.01em}
+.app-header p{opacity:.8;margin-top:.4rem;font-size:.95rem;position:relative}
+
+/* ── NAVEGACIÓN ── */
+.nav-tabs{display:flex;background:var(--white);border-bottom:2px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:var(--shadow);overflow-x:auto}
+.nav-tab{flex:1;min-width:130px;padding:.85rem .5rem;border:none;background:none;cursor:pointer;font-size:.82rem;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:.25rem;transition:.2s;border-bottom:3px solid transparent;margin-bottom:-2px;text-transform:uppercase;letter-spacing:.04em}
+.nav-tab:hover{color:var(--primary);background:var(--primary-light)}
+.nav-tab.active{color:var(--primary);border-bottom-color:var(--primary);background:var(--primary-light)}
+.nav-tab .ti{font-size:1.25rem}
+
+/* ── SECCIONES ── */
+.section{display:none;max-width:900px;margin:0 auto;padding:2rem 1rem 3rem;animation:fadeIn .3s ease}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sec-title{font-size:1.4rem;font-weight:800;margin-bottom:.35rem;display:flex;align-items:center;gap:.5rem}
+.sec-sub{color:var(--muted);margin-bottom:1.75rem;font-size:.92rem}
+
+/* ── STEPS (acordeón) ── */
+.step-card{background:var(--white);border-radius:12px;box-shadow:var(--shadow);margin-bottom:1.2rem;overflow:hidden;border-left:5px solid var(--primary)}
+.step-header{display:flex;align-items:center;gap:.9rem;padding:1.1rem 1.4rem;background:linear-gradient(to right,#eff6ff,var(--white));cursor:pointer;user-select:none}
+.step-header:hover{background:linear-gradient(to right,#dbeafe,#eff6ff)}
+.step-num{background:var(--primary);color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;flex-shrink:0}
+.step-title{font-size:1rem;font-weight:700;flex:1}
+.chevron{color:var(--muted);font-size:1.1rem;transition:transform .3s}
+.step-card.open .chevron{transform:rotate(180deg)}
+.step-body{display:none;padding:1.4rem;border-top:1px solid var(--border)}
+.step-card.open .step-body{display:block;animation:fadeIn .2s ease}
+
+/* ── CAJAS INFO ── */
+.box{padding:.95rem 1.15rem;border-radius:8px;margin:1rem 0;display:flex;gap:.75rem;align-items:flex-start;font-size:.9rem}
+.box .bi{font-size:1.25rem;flex-shrink:0;margin-top:.05rem}
+.box.tip{background:var(--primary-light);border-left:4px solid var(--primary)}
+.box.ok{background:var(--secondary-light);border-left:4px solid var(--secondary)}
+.box.warn{background:var(--warning-light);border-left:4px solid var(--warning)}
+.box.err{background:var(--danger-light);border-left:4px solid var(--danger)}
+
+/* ── TARJETA OFERTA ── */
+.job-card{background:var(--white);border-radius:12px;box-shadow:var(--shadow-lg);padding:1.4rem;border:1px solid var(--border);margin:1rem 0}
+.job-logo{width:56px;height:56px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin-bottom:1rem}
+.job-card h3{font-size:1.15rem;font-weight:800;margin-bottom:.2rem}
+.company{color:var(--primary);font-weight:700;margin-bottom:.75rem;font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.tag{background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:.2rem .7rem;font-size:.75rem;color:var(--muted)}
+.job-block{margin-top:.9rem}
+.job-block h4{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.4rem}
+.job-block ul{padding-left:1.1rem}
+.job-block ul li{margin-bottom:.2rem;font-size:.88rem}
+.job-block p{font-size:.88rem}
+.contact-email{font-weight:700;color:var(--primary);background:var(--primary-light);padding:.3rem .75rem;border-radius:6px;font-size:.85rem;display:inline-block;margin-top:.4rem}
+
+/* ── COMPARATIVA BUENO/MALO ── */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+@media(max-width:580px){.compare{grid-template-columns:1fr}}
+.cmp{padding:.9rem;border-radius:8px}
+.cmp.ok{background:var(--secondary-light);border:2px solid var(--secondary)}
+.cmp.bad{background:var(--danger-light);border:2px solid var(--danger)}
+.cmp .lbl{font-weight:800;font-size:.8rem;margin-bottom:.4rem;display:flex;align-items:center;gap:.3rem}
+.cmp.ok .lbl{color:#065f46}
+.cmp.bad .lbl{color:#991b1b}
+.cmp code{display:block;font-family:monospace;font-size:.82rem;background:rgba(255,255,255,.65);padding:.45rem .6rem;border-radius:4px;margin-bottom:.35rem}
+.cmp small{font-size:.77rem;color:var(--muted)}
+
+/* ── CHECKLIST ── */
+.checklist{list-style:none;padding:0}
+.checklist li{display:flex;gap:.5rem;align-items:flex-start;padding:.35rem 0;font-size:.9rem}
+.checklist li::before{content:'☑';color:var(--secondary);font-size:1rem;flex-shrink:0}
+
+/* ── MOCKUP EMAIL GMAIL ── */
+.email-mockup{background:var(--white);border-radius:12px;box-shadow:var(--shadow-lg);overflow:hidden;border:1px solid var(--border)}
+.gmail-bar{background:#f6f8fc;padding:.65rem 1rem;display:flex;align-items:center;gap:.75rem;border-bottom:1px solid var(--border)}
+.gmail-logo{font-size:1.3rem;font-weight:700;letter-spacing:-.5px}
+.gmail-logo .g1{color:#EA4335}.gmail-logo .g2{color:#4285F4}.gmail-logo .g3{color:#FBBC05}.gmail-logo .g4{color:#34A853}.gmail-logo .g5{color:#EA4335}.gmail-logo .g6{color:#4285F4}
+.gmail-label{font-size:.75rem;color:var(--muted);background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:.15rem .5rem}
+.email-field{display:flex;align-items:flex-start;padding:.7rem 1.25rem;border-bottom:1px solid var(--border);gap:.6rem;position:relative}
+.ef-label{font-size:.82rem;color:var(--muted);font-weight:700;min-width:65px;padding-top:.1rem}
+.ef-val{flex:1;font-size:.9rem}
+.ef-val strong{color:var(--primary)}
+.annot{display:inline-flex;align-items:center;gap:.3rem;background:#fef3c7;border:1px solid #fbbf24;border-radius:5px;padding:.2rem .6rem;font-size:.73rem;color:#92400e;margin-left:.5rem;vertical-align:middle}
+.email-body{padding:1.25rem;font-size:.88rem;line-height:1.75;min-height:220px;white-space:pre-wrap}
+.email-footer{padding:.9rem 1.25rem;border-top:1px solid var(--border);display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.att-chip{display:inline-flex;align-items:center;gap:.4rem;background:#e8f0fe;border:1px solid #c5d3f0;border-radius:20px;padding:.3rem .75rem;font-size:.78rem;color:#1a56db}
+.pdf-badge{background:#fee2e2;color:#dc2626;border:1px solid #fca5a5;border-radius:5px;padding:.15rem .5rem;font-size:.72rem;font-weight:800}
+
+/* ── ANNOTATIONS PANEL ── */
+.annot-panel{background:var(--warning-light);border:1px solid #fde68a;border-radius:10px;padding:1.2rem 1.4rem;margin-top:1rem}
+.annot-panel h4{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#92400e;margin-bottom:.75rem}
+.annot-row{display:flex;gap:.6rem;margin-bottom:.6rem;align-items:flex-start;font-size:.87rem}
+.annot-row:last-child{margin-bottom:0}
+.annot-tag{background:#fbbf24;color:#78350f;border-radius:4px;padding:.1rem .45rem;font-size:.72rem;font-weight:800;white-space:nowrap;flex-shrink:0}
+
+/* ── TEST ── */
+.quiz-wrap{background:var(--white);border-radius:12px;box-shadow:var(--shadow);padding:1.5rem}
+.q-block{margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.q-block:last-of-type{border-bottom:none;margin-bottom:0}
+.q-text{font-weight:700;margin-bottom:.9rem;display:flex;gap:.6rem;font-size:.95rem}
+.q-num{background:var(--primary);color:#fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:800;flex-shrink:0;margin-top:.05rem}
+.q-opt{display:flex;align-items:flex-start;gap:.7rem;padding:.65rem .9rem;border:2px solid var(--border);border-radius:8px;margin-bottom:.45rem;cursor:pointer;transition:.15s;font-size:.88rem}
+.q-opt:hover{border-color:var(--primary);background:var(--primary-light)}
+.q-opt.selected{border-color:var(--primary);background:var(--primary-light)}
+.q-opt.correct{border-color:var(--secondary);background:var(--secondary-light);pointer-events:none}
+.q-opt.incorrect{border-color:var(--danger);background:var(--danger-light);pointer-events:none}
+.q-opt.locked{pointer-events:none}
+.q-radio{width:17px;height:17px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:.7rem}
+.q-feedback{font-size:.83rem;padding:.5rem .75rem;border-radius:6px;margin-top:.4rem;display:none}
+.q-feedback.show{display:block}
+.q-feedback.ok{background:var(--secondary-light);color:#065f46}
+.q-feedback.err{background:var(--danger-light);color:#991b1b}
+.quiz-actions{margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border)}
+.score-box{text-align:center;padding:2rem;background:var(--white);border-radius:12px;box-shadow:var(--shadow);margin-top:1.5rem;display:none}
+.score-circle{width:110px;height:110px;border-radius:50%;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:1.8rem;font-weight:800}
+.score-circle.a{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
+.score-circle.b{background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff}
+.score-circle.c{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff}
+.score-circle.d{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff}
+.score-box h3{font-size:1.2rem;font-weight:800;margin-bottom:.4rem}
+.score-box p{color:var(--muted);font-size:.9rem}
+
+/* ── BOTONES ── */
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.6rem 1.2rem;border-radius:8px;border:none;cursor:pointer;font-size:.88rem;font-weight:700;transition:.2s;font-family:inherit}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-1px);box-shadow:0 4px 12px rgba(37,99,235,.35)}
+.btn-success{background:var(--secondary);color:#fff}
+.btn-success:hover{background:#059669}
+.btn-outline{background:none;border:2px solid var(--primary);color:var(--primary)}
+.btn-outline:hover{background:var(--primary-light)}
+.btn-danger{background:var(--danger);color:#fff}
+
+/* ── SIMULADOR ── */
+.gender-selector{display:flex;gap:1rem;margin-bottom:1.5rem}
+.gender-btn{flex:1;padding:1rem .75rem;border:2px solid var(--border);border-radius:12px;background:var(--white);cursor:pointer;transition:.2s;text-align:center;font-family:inherit}
+.gender-btn:hover{border-color:var(--primary);background:var(--primary-light)}
+.gender-btn.selected{border-color:var(--primary);background:var(--primary-light);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.gender-btn .av{font-size:2.2rem;display:block;margin-bottom:.4rem}
+.gender-btn .nm{font-weight:700;font-size:.88rem;color:var(--text)}
+.gender-btn .rl{font-size:.75rem;color:var(--muted);margin-top:.15rem}
+
+.cv-preview{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:1.3rem;box-shadow:var(--shadow);font-size:.83rem;display:none;margin-bottom:1.5rem}
+.cv-preview.show{display:block;animation:fadeIn .25s ease}
+.cv-h{border-bottom:3px solid var(--primary);padding-bottom:.8rem;margin-bottom:.8rem}
+.cv-name{font-size:1.2rem;font-weight:800}
+.cv-job-title{color:var(--primary);font-weight:700;margin:.15rem 0}
+.cv-contact{color:var(--muted);font-size:.78rem}
+.cv-sec{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--primary);border-bottom:1px solid var(--border);padding-bottom:.2rem;margin:.7rem 0 .4rem}
+.cv-item{margin-bottom:.4rem}
+.cv-item b{display:block;font-size:.83rem}
+.cv-item span{font-size:.77rem;color:var(--muted)}
+.cv-skills{display:flex;flex-wrap:wrap;gap:.3rem}
+.cv-skill{background:var(--primary-light);color:var(--primary);border-radius:20px;padding:.15rem .55rem;font-size:.74rem;font-weight:600}
+
+.sim-form{background:var(--white);border-radius:12px;box-shadow:var(--shadow-lg);overflow:hidden}
+.sim-form-head{background:linear-gradient(135deg,#1e40af,#2563eb);color:#fff;padding:.9rem 1.25rem;display:flex;align-items:center;gap:.5rem}
+.sim-form-head h3{font-size:.95rem;font-weight:700}
+.form-field{display:flex;align-items:flex-start;padding:.7rem 1.25rem;border-bottom:1px solid var(--border);gap:.7rem}
+.form-label{font-size:.82rem;color:var(--muted);font-weight:700;min-width:65px;padding-top:.45rem}
+.form-input{flex:1;border:1px solid transparent;background:transparent;font-size:.9rem;padding:.35rem .5rem;border-radius:5px;color:var(--text);font-family:inherit;width:100%}
+.form-input:focus{outline:none;border-color:var(--primary);background:var(--primary-light)}
+.form-textarea{flex:1;border:none;background:transparent;font-size:.9rem;padding:.35rem .5rem;color:var(--text);font-family:inherit;width:100%;resize:vertical;min-height:180px}
+.form-textarea:focus{outline:none}
+.form-footer{padding:.9rem 1.25rem;border-top:1px solid var(--border);display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;background:#f8fafc}
+.attach-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1rem;border:2px dashed var(--border);border-radius:8px;background:none;cursor:pointer;font-size:.84rem;color:var(--muted);transition:.2s;font-family:inherit}
+.attach-btn:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-light)}
+.attach-btn.attached{border-color:var(--secondary);color:#065f46;border-style:solid;background:var(--secondary-light)}
+.att-display{margin-top:.5rem}
+
+.sim-result{background:var(--white);border-radius:12px;box-shadow:var(--shadow);padding:1.5rem;margin-top:1.5rem;display:none}
+.sim-result.show{display:block;animation:fadeIn .4s ease}
+.criteria-item{display:flex;align-items:flex-start;gap:.75rem;padding:.55rem 0;border-bottom:1px solid var(--border)}
+.criteria-item:last-child{border-bottom:none}
+.ci-icon{font-size:1.1rem;flex-shrink:0;margin-top:.1rem}
+.ci-text{flex:1;font-size:.88rem}
+.ci-text strong{display:block;font-weight:700}
+.ci-text span{font-size:.8rem;color:var(--muted)}
+
+/* ── UTILS ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+@media(max-width:680px){.two-col{grid-template-columns:1fr}}
+.badge{display:inline-block;padding:.15rem .55rem;border-radius:5px;font-size:.72rem;font-weight:700}
+.badge-blue{background:var(--primary-light);color:var(--primary)}
+.badge-green{background:var(--secondary-light);color:#065f46}
+.badge-red{background:var(--danger-light);color:#991b1b}
+hr.divider{border:none;border-top:1px solid var(--border);margin:1.25rem 0}
+p.body{font-size:.9rem;margin-bottom:.75rem}
+p.body:last-child{margin-bottom:0}
+.open-all{background:none;border:none;color:var(--primary);font-size:.82rem;cursor:pointer;text-decoration:underline;margin-bottom:1rem;display:inline-block;font-family:inherit}
+
+/* ── STEPS COLORES por índice ── */
+.step-card:nth-child(1){border-left-color:#2563eb}
+.step-card:nth-child(2){border-left-color:#7c3aed}
+.step-card:nth-child(3){border-left-color:#db2777}
+.step-card:nth-child(4){border-left-color:#ea580c}
+.step-card:nth-child(5){border-left-color:#16a34a}
+.step-card:nth-child(6){border-left-color:#0891b2}
+.step-card:nth-child(1) .step-num{background:#2563eb}
+.step-card:nth-child(2) .step-num{background:#7c3aed}
+.step-card:nth-child(3) .step-num{background:#db2777}
+.step-card:nth-child(4) .step-num{background:#ea580c}
+.step-card:nth-child(5) .step-num{background:#16a34a}
+.step-card:nth-child(6) .step-num{background:#0891b2}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ HEADER ═══════════════════════════════ -->
+<header class="app-header">
+  <h1>📧 Cómo enviar tu CV por correo electrónico</h1>
+  <p>Competencias Digitales para el Empleo &nbsp;·&nbsp; Módulo: Correo electrónico profesional</p>
+</header>
+
+<!-- ═══════════════════════════════ NAVEGACIÓN ═══════════════════════════ -->
+<nav class="nav-tabs">
+  <button class="nav-tab active" onclick="showTab('tutorial', this)"><span class="ti">📚</span>Tutorial</button>
+  <button class="nav-tab" onclick="showTab('ejemplo', this)"><span class="ti">✉️</span>Ejemplo</button>
+  <button class="nav-tab" onclick="showTab('test', this)"><span class="ti">🧠</span>Test</button>
+  <button class="nav-tab" onclick="showTab('simulador', this)"><span class="ti">🎯</span>Simulador</button>
+</nav>
+
+<!-- ═══════════════════════════════ SECCIÓN 1: TUTORIAL ══════════════════ -->
+<section id="tutorial" class="section active">
+  <h2 class="sec-title">📚 Tutorial paso a paso</h2>
+  <p class="sec-sub">Sigue estos 6 pasos para enviar tu CV de forma profesional. Usa el ejemplo de una oferta real de trabajo en el almacén de un supermercado.</p>
+  <button class="open-all" onclick="openAllSteps()">▼ Abrir todos los pasos</button>
+
+  <!-- PASO 1 -->
+  <div class="step-card" id="step1">
+    <div class="step-header" onclick="toggleStep(this)">
+      <span class="step-num">1</span>
+      <span class="step-title">Lee la oferta de trabajo con atención</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="step-body">
+      <p class="body">Antes de escribir nada, lee la oferta con calma. Necesitas identificar <strong>cuatro datos clave</strong> que usarás en el correo:</p>
+
+      <div class="job-card">
+        <div class="job-logo" style="background:linear-gradient(135deg,#16a34a,#22c55e)">🛒</div>
+        <h3>Operario/a de Almacén</h3>
+        <div class="company">Supermercados FreshMart &nbsp;·&nbsp; Bilbao (Bizkaia)</div>
+        <div class="tags">
+          <span class="tag">📅 Jornada completa</span>
+          <span class="tag">💶 18.500 €/año</span>
+          <span class="tag">📝 Contrato indefinido</span>
+          <span class="tag">🗓 Incorporación inmediata</span>
+        </div>
+        <div class="job-block">
+          <h4>Descripción del puesto</h4>
+          <p>Buscamos una persona responsable para incorporarse a nuestro equipo de almacén en el centro logístico de Bilbao. Realizará tareas de recepción, clasificación y preparación de pedidos, así como control de inventario.</p>
+        </div>
+        <div class="job-block">
+          <h4>Requisitos</h4>
+          <ul>
+            <li>Experiencia mínima de 1 año en almacén o logística</li>
+            <li>Carnet de carretilla elevadora (valorable)</li>
+            <li>Disponibilidad horaria: turnos rotativos</li>
+            <li>Capacidad de trabajo en equipo</li>
+          </ul>
+        </div>
+        <div class="job-block">
+          <h4>Cómo solicitar el puesto</h4>
+          <p>Envía tu CV en PDF al siguiente correo indicando la referencia <strong>FMBLB-2026</strong>:</p>
+          <span class="contact-email">📨 seleccion@freshmart.es</span>
+        </div>
+      </div>
+
+      <div class="box tip"><span class="bi">🔍</span>
+        <div><strong>Lo que debes anotar antes de escribir:</strong>
+          <ul style="padding-left:1rem;margin-top:.4rem">
+            <li><strong>Empresa:</strong> Supermercados FreshMart</li>
+            <li><strong>Puesto exacto:</strong> Operario/a de Almacén</li>
+            <li><strong>Email de contacto:</strong> seleccion@freshmart.es</li>
+            <li><strong>Referencia:</strong> FMBLB-2026 (si la tiene, ¡inclúyela en el asunto!)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 2 -->
+  <div class="step-card" id="step2">
+    <div class="step-header" onclick="toggleStep(this)">
+      <span class="step-num">2</span>
+      <span class="step-title">Prepara tu CV en formato PDF</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="step-body">
+      <p class="body">Nunca envíes el CV en Word (.docx). <strong>Siempre en PDF.</strong> Aquí te explicamos por qué y cómo hacerlo.</p>
+
+      <div class="two-col" style="margin:1rem 0">
+        <div class="box ok" style="margin:0;flex-direction:column;gap:.5rem">
+          <div style="display:flex;gap:.5rem;align-items:center"><span class="bi">✅</span><strong>PDF: La elección correcta</strong></div>
+          <ul style="padding-left:1rem;font-size:.88rem">
+            <li>El diseño y los márgenes se mantienen igual en cualquier dispositivo</li>
+            <li>No se puede editar accidentalmente</li>
+            <li>Lo pueden abrir en móvil, tablet u ordenador sin problemas</li>
+            <li>Transmite más <strong>profesionalidad</strong></li>
+          </ul>
+        </div>
+        <div class="box err" style="margin:0;flex-direction:column;gap:.5rem">
+          <div style="display:flex;gap:.5rem;align-items:center"><span class="bi">❌</span><strong>Word (.docx): Evítalo</strong></div>
+          <ul style="padding-left:1rem;font-size:.88rem">
+            <li>El formato puede verse distorsionado en otros ordenadores</li>
+            <li>Las fuentes o estilos pueden cambiar</li>
+            <li>Puede resultar incompatible con versiones antiguas</li>
+            <li>Da sensación de descuido o poca preparación</li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="divider">
+      <p class="body"><strong>¿Cómo convierto mi CV a PDF?</strong></p>
+      <div class="box tip"><span class="bi">💡</span>
+        <div>
+          <p class="body">Si tienes el CV en Word: abre el archivo &rarr; <em>Archivo</em> &rarr; <em>Guardar como</em> &rarr; elige <em>PDF</em> en el desplegable de formato &rarr; Guardar.</p>
+          <p class="body">También puedes usar herramientas gratuitas como <strong>ilovepdf.com</strong> o <strong>smallpdf.com</strong> para convertir online.</p>
+        </div>
+      </div>
+
+      <hr class="divider">
+      <p class="body"><strong>¿Cómo llamo al archivo?</strong> El nombre del archivo dice mucho de ti. Ponle un nombre profesional y claro:</p>
+      <div class="compare">
+        <div class="cmp ok">
+          <div class="lbl">✅ Nombres correctos</div>
+          <code>CV_Amaia_Rodriguez.pdf</code>
+          <code>CV_Amaia_Rodriguez_Ibanez.pdf</code>
+          <small>Claro, sin espacios, profesional. La persona de RRHH lo identifica de inmediato.</small>
+        </div>
+        <div class="cmp bad">
+          <div class="lbl">❌ Nombres incorrectos</div>
+          <code>mi cv.pdf</code>
+          <code>documento1.pdf</code>
+          <code>CV DEFINITIVO FINAL v3.pdf</code>
+          <small>Impersonales, confusos o denotan desorganización.</small>
+        </div>
+      </div>
+      <div class="box warn"><span class="bi">⚠️</span><div>Antes de adjuntar el PDF, ábrelo y comprueba que se ve exactamente como tú quieres. A veces la conversión descoloca algún elemento.</div></div>
+    </div>
+  </div>
+
+  <!-- PASO 3 -->
+  <div class="step-card" id="step3">
+    <div class="step-header" onclick="toggleStep(this)">
+      <span class="step-num">3</span>
+      <span class="step-title">Redacta el asunto del correo</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="step-body">
+      <p class="body">El asunto es lo primero que ve la persona que recibe el correo. En muchas empresas reciben decenas de candidaturas al día. Un buen asunto hace que el tuyo <strong>se distinga y se encuentre fácilmente</strong>.</p>
+      <div class="box err"><span class="bi">🚫</span><div>Si el asunto está vacío o es genérico, el correo puede ir directamente a la papelera o perderse entre los demás.</div></div>
+
+      <hr class="divider">
+      <p class="body"><strong>La fórmula que siempre funciona:</strong></p>
+      <div style="background:linear-gradient(to right,#dbeafe,#eff6ff);border:2px solid var(--primary);border-radius:10px;padding:1rem 1.25rem;margin:1rem 0;font-size:.95rem">
+        <div style="color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.4rem">Fórmula recomendada</div>
+        <strong style="font-size:1rem">Candidatura a [puesto exacto] &ndash; [Tu nombre completo]</strong>
+        <div style="margin-top:.6rem;font-size:.9rem;color:#1d4ed8"><strong>Ejemplo:</strong> Candidatura a Operario/a de Almacén &ndash; Amaia Rodríguez Ibáñez</div>
+      </div>
+      <p class="body">Si la oferta tiene <strong>referencia</strong> (como en este caso FMBLB-2026), inclúyela:</p>
+      <div style="background:var(--primary-light);border-radius:8px;padding:.75rem 1rem;font-size:.9rem;margin-bottom:1rem">
+        Candidatura a Operario/a de Almacén Ref. FMBLB-2026 &ndash; Amaia Rodríguez Ibáñez
+      </div>
+
+      <div class="compare">
+        <div class="cmp ok">
+          <div class="lbl">✅ Asuntos correctos</div>
+          <code>Candidatura a Operario/a de Almacén – Amaia Rodríguez</code>
+          <code>Solicitud puesto Almacén Ref. FMBLB-2026 – A. Rodríguez Ibáñez</code>
+        </div>
+        <div class="cmp bad">
+          <div class="lbl">❌ Asuntos incorrectos</div>
+          <code>Hola</code>
+          <code>CV</code>
+          <code>trabajo</code>
+          <code>Me interesa el puesto que publicasteis</code>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 4 -->
+  <div class="step-card" id="step4">
+    <div class="step-header" onclick="toggleStep(this)">
+      <span class="step-num">4</span>
+      <span class="step-title">Escribe el cuerpo del correo</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="step-body">
+      <p class="body">El cuerpo del correo tiene <strong>4 partes bien diferenciadas</strong>. No tiene que ser largo: claro, conciso y profesional es suficiente.</p>
+
+      <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:1rem 0">
+        <!-- Parte 1 -->
+        <div style="padding:1rem 1.25rem;border-bottom:1px solid var(--border)">
+          <div style="display:flex;gap:.6rem;align-items:center;margin-bottom:.5rem">
+            <span style="background:#2563eb;color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;flex-shrink:0">1</span>
+            <strong>Saludo formal</strong>
+          </div>
+          <div class="compare" style="margin:0">
+            <div class="cmp ok"><div class="lbl">✅ Correcto</div>
+              <code>Estimada señora:</code>
+              <code>Estimado/a señor/a:</code>
+              <small>Si conoces el nombre: "Estimada Sra. García:"</small>
+            </div>
+            <div class="cmp bad"><div class="lbl">❌ Incorrecto</div>
+              <code>Hola!</code>
+              <code>Hey, buenas!</code>
+              <code>A ver si me contestáis</code>
+            </div>
+          </div>
+          <div class="box tip" style="margin-top:.75rem;margin-bottom:0"><span class="bi">💡</span><div>Si no sabes el género de quien lee el correo, usa "Estimado/a señor/a:" Es totalmente correcto y respetuoso.</div></div>
+        </div>
+
+        <!-- Parte 2 -->
+        <div style="padding:1rem 1.25rem;border-bottom:1px solid var(--border)">
+          <div style="display:flex;gap:.6rem;align-items:center;margin-bottom:.5rem">
+            <span style="background:#7c3aed;color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;flex-shrink:0">2</span>
+            <strong>Presentación: quién eres y por qué escribes</strong>
+          </div>
+          <p class="body" style="font-size:.88rem">Di tu nombre, dónde viste la oferta y el puesto exacto al que te candidatas.</p>
+          <div style="background:#f8f0ff;border:1px solid #ddd6fe;border-radius:8px;padding:.75rem 1rem;font-size:.87rem;font-style:italic">
+            "Me dirijo a usted para expresar mi interés en el puesto de <strong>Operario/a de Almacén</strong> publicado en Infojobs el pasado 8 de junio de 2026. Mi nombre es <strong>Amaia Rodríguez Ibáñez</strong> y cuento con dos años de experiencia en logística y almacenamiento."
+          </div>
+        </div>
+
+        <!-- Parte 3 -->
+        <div style="padding:1rem 1.25rem;border-bottom:1px solid var(--border)">
+          <div style="display:flex;gap:.6rem;align-items:center;margin-bottom:.5rem">
+            <span style="background:#ea580c;color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;flex-shrink:0">3</span>
+            <strong>Motivación: qué aportas y por qué te interesa</strong>
+          </div>
+          <p class="body" style="font-size:.88rem">Menciona brevemente tu experiencia más relevante y tu interés por el puesto. No hace falta repetir todo el CV.</p>
+          <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:.75rem 1rem;font-size:.87rem;font-style:italic">
+            "Durante estos dos años he desarrollado habilidades en preparación de pedidos, control de inventario y manejo de transpaleta manual y eléctrica. Considero que mi perfil encaja con los requisitos del puesto y me gustaría tener la oportunidad de ampliar esta información en una entrevista personal."
+          </div>
+          <div class="box tip" style="margin-top:.75rem;margin-bottom:0"><span class="bi">💡</span><div>No empieces siempre por "Yo". Es más elegante comenzar con "Me dirijo a..." o "Con motivo de..."</div></div>
+        </div>
+
+        <!-- Parte 4 -->
+        <div style="padding:1rem 1.25rem">
+          <div style="display:flex;gap:.6rem;align-items:center;margin-bottom:.5rem">
+            <span style="background:#0891b2;color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;flex-shrink:0">4</span>
+            <strong>Cierre y firma con tus datos de contacto</strong>
+          </div>
+          <p class="body" style="font-size:.88rem">Termina de forma cortés, agradece el tiempo y firma con tu nombre completo, teléfono y correo.</p>
+          <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:.75rem 1rem;font-size:.87rem;font-style:italic;white-space:pre-line">
+"Adjunto mi currículum vitae en formato PDF para su valoración. Quedo a su disposición para cualquier consulta. Muchas gracias por su tiempo.
+
+Atentamente,
+
+Amaia Rodríguez Ibáñez
+📞 612 345 678
+✉️ amaia.rodriguez@gmail.com"
+          </div>
+          <div class="box warn" style="margin-top:.75rem;margin-bottom:0"><span class="bi">⚠️</span><div>Asegúrate de poner tu número de teléfono real en la firma. Si no lo incluyes, solo pueden contactarte por correo.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 5 -->
+  <div class="step-card" id="step5">
+    <div class="step-header" onclick="toggleStep(this)">
+      <span class="step-num">5</span>
+      <span class="step-title">Adjunta el CV en PDF</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="step-body">
+      <p class="body">El CV debe ir adjunto, no pegado dentro del cuerpo del correo. Este es el paso que más gente olvida hacer.</p>
+
+      <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:1rem 0">
+        <div style="padding:1rem 1.25rem;border-bottom:1px solid var(--border)">
+          <div style="display:flex;gap:.5rem;align-items:center;margin-bottom:.6rem"><span style="font-size:1.2rem">1️⃣</span><strong>Busca el botón "Adjuntar" (📎)</strong></div>
+          <p style="font-size:.87rem">En Gmail se encuentra en la barra inferior de la ventana de redacción. Tiene forma de clip. En Outlook también está en la barra superior con el texto "Adjuntar archivo".</p>
+        </div>
+        <div style="padding:1rem 1.25rem;border-bottom:1px solid var(--border)">
+          <div style="display:flex;gap:.5rem;align-items:center;margin-bottom:.6rem"><span style="font-size:1.2rem">2️⃣</span><strong>Selecciona el archivo PDF de tu CV</strong></div>
+          <p style="font-size:.87rem">Se abrirá el explorador de archivos. Navega hasta donde guardaste el PDF (por ejemplo, en "Descargas" o "Documentos") y selecciónalo.</p>
+        </div>
+        <div style="padding:1rem 1.25rem">
+          <div style="display:flex;gap:.5rem;align-items:center;margin-bottom:.6rem"><span style="font-size:1.2rem">3️⃣</span><strong>Comprueba que el archivo aparece adjunto</strong></div>
+          <p style="font-size:.87rem">Verás el nombre del archivo debajo del cuerpo del correo con un icono PDF. <strong>Confirma que es el archivo correcto</strong> antes de continuar.</p>
+        </div>
+      </div>
+
+      <div class="box err"><span class="bi">🚨</span><div><strong>Error muy frecuente:</strong> escribir en el cuerpo "adjunto mi CV" y pulsar enviar… ¡sin adjuntarlo! Antes de enviar, mira siempre si el clip 📎 aparece en el correo.</div></div>
+      <div class="box tip"><span class="bi">💡</span><div>Si el archivo pesa más de 5 MB, puede que no llegue bien. En ese caso puedes subirlo a Google Drive y compartir el enlace.</div></div>
+    </div>
+  </div>
+
+  <!-- PASO 6 -->
+  <div class="step-card" id="step6">
+    <div class="step-header" onclick="toggleStep(this)">
+      <span class="step-num">6</span>
+      <span class="step-title">Revisa todo y envía</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="step-body">
+      <p class="body">Antes de pulsar "Enviar", repasa esta lista. Un error de destinatario o un correo sin adjunto no se puede deshacer.</p>
+
+      <ul class="checklist" style="margin:1rem 0">
+        <li><div><strong>El destinatario es correcto</strong> &mdash; ¿el email de la oferta está bien escrito, sin errores tipográficos?</div></li>
+        <li><div><strong>El asunto es claro y profesional</strong> &mdash; incluye el puesto y tu nombre</div></li>
+        <li><div><strong>El saludo es formal</strong> &mdash; "Estimado/a señor/a:"</div></li>
+        <li><div><strong>Te presentas brevemente</strong> &mdash; nombre y experiencia relevante</div></li>
+        <li><div><strong>Mencionas la empresa o el puesto</strong> &mdash; personalizas el correo</div></li>
+        <li><div><strong>Hay cierre y firma</strong> &mdash; con tu nombre, teléfono y email</div></li>
+        <li><div><strong>El CV está adjunto</strong> &mdash; aparece el archivo en el correo</div></li>
+        <li><div><strong>El CV está en PDF</strong> &mdash; no en Word ni en imagen</div></li>
+        <li><div><strong>Sin faltas de ortografía</strong> &mdash; usa el corrector del navegador o léelo en voz alta</div></li>
+      </ul>
+
+      <div class="box ok"><span class="bi">✅</span><div><strong>Una vez enviado:</strong> guarda una copia del correo (queda en "Enviados"). Anota en una libreta o en el móvil a qué empresa has enviado el CV, la fecha y el puesto. Así podrás hacer seguimiento si no recibes respuesta en 10-15 días.</div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════ SECCIÓN 2: EJEMPLO ═══════════════════ -->
+<section id="ejemplo" class="section">
+  <h2 class="sec-title">✉️ Ejemplo completo</h2>
+  <p class="sec-sub">Así quedaría el correo real de Amaia para la oferta de FreshMart. Las anotaciones en amarillo explican cada parte.</p>
+
+  <div class="email-mockup">
+    <div class="gmail-bar">
+      <div class="gmail-logo"><span class="g1">G</span><span class="g2">m</span><span class="g3">a</span><span class="g4">i</span><span class="g5">l</span></div>
+      <span class="gmail-label">Nuevo mensaje</span>
+    </div>
+
+    <div class="email-field">
+      <span class="ef-label">Para</span>
+      <span class="ef-val"><strong>seleccion@freshmart.es</strong> <span class="annot">📌 Email exacto de la oferta</span></span>
+    </div>
+
+    <div class="email-field">
+      <span class="ef-label">Asunto</span>
+      <span class="ef-val">Candidatura a Operario/a de Almacén Ref. FMBLB-2026 – Amaia Rodríguez Ibáñez <span class="annot">📌 Puesto + referencia + nombre</span></span>
+    </div>
+
+    <div class="email-body">Estimada señora: <span class="annot" style="vertical-align:middle">📌 Saludo formal</span>
+
+Me dirijo a usted para expresar mi interés en el puesto de <strong>Operario/a de Almacén</strong> publicado en Infojobs el pasado 8 de junio de 2026. Mi nombre es <strong>Amaia Rodríguez Ibáñez</strong> y cuento con dos años de experiencia como auxiliar de almacén en el sector de distribución alimentaria. <span class="annot" style="vertical-align:middle">📌 Presentación</span>
+
+Durante este tiempo he desarrollado habilidades en recepción y clasificación de mercancía, preparación de pedidos y manejo de transpaleta manual y eléctrica. Me caracterizo por ser una persona organizada, responsable y con capacidad para trabajar en turnos rotativos. <span class="annot" style="vertical-align:middle">📌 Motivación y valor aportado</span>
+
+Considero que mi perfil encaja con los requisitos del puesto y me gustaría tener la oportunidad de ampliar esta información en una entrevista personal. Adjunto mi currículum vitae en formato PDF para su valoración. <span class="annot" style="vertical-align:middle">📌 Menciona el adjunto</span>
+
+Quedo a su disposición para cualquier consulta. Muchas gracias por su tiempo y atención.
+
+Atentamente, <span class="annot" style="vertical-align:middle">📌 Cierre profesional</span>
+
+<strong>Amaia Rodríguez Ibáñez</strong>
+📞 612 345 678
+✉️ amaia.rodriguez@gmail.com <span class="annot" style="vertical-align:middle">📌 Firma con datos de contacto</span></div>
+
+    <div class="email-footer">
+      <button class="btn btn-primary" style="pointer-events:none;opacity:.85">Enviar</button>
+      <span class="att-chip">📎 CV_Amaia_Rodriguez.pdf <span class="pdf-badge">PDF</span></span>
+      <span class="annot">📌 CV adjunto en PDF con nombre claro</span>
+    </div>
+  </div>
+
+  <div class="annot-panel" style="margin-top:1.5rem">
+    <h4>📝 Resumen de por qué este correo es correcto</h4>
+    <div class="annot-row"><span class="annot-tag">ASUNTO</span> Incluye el nombre exacto del puesto, la referencia y el nombre completo de quien escribe. Fácil de identificar y archivar.</div>
+    <div class="annot-row"><span class="annot-tag">SALUDO</span> "Estimada señora" es formal y apropiado. Podría ser "Estimado/a señor/a" si se desconoce el género.</div>
+    <div class="annot-row"><span class="annot-tag">PRESENTACIÓN</span> Aparece el nombre, la experiencia previa y de dónde viene la candidatura. Todo en la primera frase.</div>
+    <div class="annot-row"><span class="annot-tag">MOTIVACIÓN</span> Se detallan habilidades concretas relacionadas con el puesto, sin copiar el CV literalmente.</div>
+    <div class="annot-row"><span class="annot-tag">CIERRE</span> Pide una entrevista de forma educada, menciona el adjunto y termina con fórmula de despedida profesional.</div>
+    <div class="annot-row"><span class="annot-tag">FIRMA</span> Nombre completo, teléfono y correo. La empresa puede contactar de inmediato.</div>
+    <div class="annot-row"><span class="annot-tag">ADJUNTO</span> El CV está en PDF y el nombre del archivo es claro y profesional.</div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════ SECCIÓN 3: TEST ══════════════════════ -->
+<section id="test" class="section">
+  <h2 class="sec-title">🧠 Test de comprensión</h2>
+  <p class="sec-sub">Responde las 6 preguntas y pulsa "Ver resultados". Recibirás feedback inmediato en cada respuesta.</p>
+
+  <div class="quiz-wrap">
+
+    <div class="q-block" data-qid="q1">
+      <div class="q-text"><span class="q-num">1</span> ¿Cuál es el mejor asunto para enviar tu candidatura por correo?</div>
+      <div class="q-opt" onclick="selectOpt(this,'q1','a')"><span class="q-radio"></span>Hola, me interesa el trabajo que publicasteis</div>
+      <div class="q-opt" onclick="selectOpt(this,'q1','b')"><span class="q-radio"></span>Candidatura a Operario/a de Almacén – Amaia Rodríguez Ibáñez</div>
+      <div class="q-opt" onclick="selectOpt(this,'q1','c')"><span class="q-radio"></span>CV</div>
+      <div class="q-opt" onclick="selectOpt(this,'q1','d')"><span class="q-radio"></span>Trabajo en almacén</div>
+      <div class="q-feedback" id="fb-q1"></div>
+    </div>
+
+    <div class="q-block" data-qid="q2">
+      <div class="q-text"><span class="q-num">2</span> ¿Por qué es mejor enviar el CV en PDF y no en formato Word?</div>
+      <div class="q-opt" onclick="selectOpt(this,'q2','a')"><span class="q-radio"></span>Porque el PDF ocupa menos espacio en el correo</div>
+      <div class="q-opt" onclick="selectOpt(this,'q2','b')"><span class="q-radio"></span>Porque el PDF mantiene el diseño en cualquier dispositivo y parece más profesional</div>
+      <div class="q-opt" onclick="selectOpt(this,'q2','c')"><span class="q-radio"></span>Porque el PDF es más fácil de editar por la empresa</div>
+      <div class="q-opt" onclick="selectOpt(this,'q2','d')"><span class="q-radio"></span>Porque Gmail no acepta archivos Word</div>
+      <div class="q-feedback" id="fb-q2"></div>
+    </div>
+
+    <div class="q-block" data-qid="q3">
+      <div class="q-text"><span class="q-num">3</span> ¿Cuál de estos nombres de archivo es el más adecuado para tu CV?</div>
+      <div class="q-opt" onclick="selectOpt(this,'q3','a')"><span class="q-radio"></span>documento1.pdf</div>
+      <div class="q-opt" onclick="selectOpt(this,'q3','b')"><span class="q-radio"></span>mi cv bueno final v2.pdf</div>
+      <div class="q-opt" onclick="selectOpt(this,'q3','c')"><span class="q-radio"></span>CV_Amaia_Rodriguez.pdf</div>
+      <div class="q-opt" onclick="selectOpt(this,'q3','d')"><span class="q-radio"></span>curriculumvitae.docx</div>
+      <div class="q-feedback" id="fb-q3"></div>
+    </div>
+
+    <div class="q-block" data-qid="q4">
+      <div class="q-text"><span class="q-num">4</span> ¿Con qué saludo debe comenzar el cuerpo de un correo de candidatura?</div>
+      <div class="q-opt" onclick="selectOpt(this,'q4','a')"><span class="q-radio"></span>¡Hola! ¿Qué tal?</div>
+      <div class="q-opt" onclick="selectOpt(this,'q4','b')"><span class="q-radio"></span>Estimado/a señor/a:</div>
+      <div class="q-opt" onclick="selectOpt(this,'q4','c')"><span class="q-radio"></span>Buenas, venía por lo del trabajo</div>
+      <div class="q-opt" onclick="selectOpt(this,'q4','d')"><span class="q-radio"></span>A quien pueda interesar</div>
+      <div class="q-feedback" id="fb-q4"></div>
+    </div>
+
+    <div class="q-block" data-qid="q5">
+      <div class="q-text"><span class="q-num">5</span> ¿Qué debes comprobar SIEMPRE antes de pulsar "Enviar"?</div>
+      <div class="q-opt" onclick="selectOpt(this,'q5','a')"><span class="q-radio"></span>Que el correo esté completo, el destinatario sea correcto y el CV esté adjunto</div>
+      <div class="q-opt" onclick="selectOpt(this,'q5','b')"><span class="q-radio"></span>Solo que el asunto esté bien escrito</div>
+      <div class="q-opt" onclick="selectOpt(this,'q5','c')"><span class="q-radio"></span>Nada, se puede enviar directamente</div>
+      <div class="q-opt" onclick="selectOpt(this,'q5','d')"><span class="q-radio"></span>Solo comprobar que el archivo PDF existe en el ordenador</div>
+      <div class="q-feedback" id="fb-q5"></div>
+    </div>
+
+    <div class="q-block" data-qid="q6">
+      <div class="q-text"><span class="q-num">6</span> ¿Dónde debes poner tu número de teléfono para que la empresa pueda llamarte?</div>
+      <div class="q-opt" onclick="selectOpt(this,'q6','a')"><span class="q-radio"></span>No hace falta, ya está en el CV adjunto</div>
+      <div class="q-opt" onclick="selectOpt(this,'q6','b')"><span class="q-radio"></span>En el asunto del correo, junto a tu nombre</div>
+      <div class="q-opt" onclick="selectOpt(this,'q6','c')"><span class="q-radio"></span>Al final del cuerpo del correo, dentro de tu firma</div>
+      <div class="q-opt" onclick="selectOpt(this,'q6','d')"><span class="q-radio"></span>En el nombre del archivo adjunto</div>
+      <div class="q-feedback" id="fb-q6"></div>
+    </div>
+
+    <div class="quiz-actions">
+      <button class="btn btn-primary" onclick="submitQuiz()">Ver resultados</button>
+      <button class="btn btn-outline" onclick="resetQuiz()" style="margin-left:.5rem">🔄 Reiniciar</button>
+    </div>
+  </div>
+
+  <div class="score-box" id="scoreBox">
+    <div class="score-circle" id="scoreCircle"></div>
+    <h3 id="scoreTitle"></h3>
+    <p id="scoreMsg"></p>
+    <button class="btn btn-outline" onclick="resetQuiz()" style="margin-top:1rem">🔄 Intentar de nuevo</button>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════ SECCIÓN 4: SIMULADOR ═════════════════ -->
+<section id="simulador" class="section">
+  <h2 class="sec-title">🎯 Simulador: practica con una oferta real</h2>
+  <p class="sec-sub">Lee la oferta de trabajo y redacta el correo de candidatura como si lo fueras a enviar de verdad. El simulador evaluará tu correo al terminar.</p>
+
+  <!-- Oferta simulador -->
+  <div class="job-card" style="border:2px solid var(--primary)">
+    <div class="job-logo" style="background:linear-gradient(135deg,#b45309,#d97706)">🍳</div>
+    <h3>Cocinero/a</h3>
+    <div class="company">Restaurante La Bodega del Puerto &nbsp;·&nbsp; Bilbao &ndash; Muelle Marzana, 4</div>
+    <div class="tags">
+      <span class="tag">📅 Jornada completa</span>
+      <span class="tag">💶 19.800 €/año</span>
+      <span class="tag">📝 Contrato temporal (3 meses + prórroga)</span>
+      <span class="tag">🗓 Incorporación inmediata</span>
+    </div>
+    <div class="job-block">
+      <h4>Descripción del puesto</h4>
+      <p>Restaurante de cocina tradicional vasca ubicado en el Puerto Viejo de Bilbao busca cocinero/a para incorporación inmediata. La persona seleccionada formará parte de un equipo de 5 personas y será responsable de la preparación de platos calientes y fríos, mantenimiento del orden en la cocina y atención a los estándares de higiene alimentaria.</p>
+    </div>
+    <div class="job-block">
+      <h4>Requisitos</h4>
+      <ul>
+        <li>Experiencia mínima de 1 año en cocina profesional</li>
+        <li>Certificado de manipulación de alimentos (imprescindible)</li>
+        <li>Se valorará conocimiento de cocina vasca tradicional</li>
+        <li>Disponibilidad para trabajar fines de semana</li>
+        <li>Capacidad de trabajo bajo presión en momentos de alta demanda</li>
+      </ul>
+    </div>
+    <div class="job-block">
+      <h4>Cómo solicitar el puesto</h4>
+      <p>Envía tu CV actualizado en PDF indicando en el asunto la referencia <strong>LBDP-COC-2026</strong>:</p>
+      <span class="contact-email">📨 rrhh@labodegadelpuerto.es</span>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Selector de género -->
+  <h3 style="font-size:1rem;font-weight:700;margin-bottom:.75rem">1. Elige tu perfil</h3>
+  <p style="font-size:.88rem;color:var(--muted);margin-bottom:1rem">Selecciona el perfil con el que quieres practicar. Se mostrará el CV que "adjuntarás" al correo.</p>
+
+  <div class="gender-selector">
+    <button class="gender-btn" data-gender="F" onclick="selectGender('F')">
+      <span class="av">👩</span>
+      <span class="nm">Lucía Fernández García</span>
+      <span class="rl">Cocinera · 3 años de experiencia</span>
+    </button>
+    <button class="gender-btn" data-gender="M" onclick="selectGender('M')">
+      <span class="av">👨</span>
+      <span class="nm">Carlos Martínez Ruiz</span>
+      <span class="rl">Cocinero · 5 años de experiencia</span>
+    </button>
+  </div>
+
+  <!-- CV Femenino -->
+  <div class="cv-preview" id="cv-F">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem">
+      <div class="cv-h" style="flex:1;border-bottom:none;padding-bottom:0">
+        <div class="cv-name">Lucía Fernández García</div>
+        <div class="cv-job-title">Cocinera</div>
+        <div class="cv-contact">📞 634 567 890 &nbsp;·&nbsp; ✉️ lucia.fernandez@gmail.com &nbsp;·&nbsp; 📍 Bilbao</div>
+      </div>
+      <span class="pdf-badge" style="font-size:.8rem;padding:.25rem .6rem">📄 CV_Lucia_Fernandez.pdf</span>
+    </div>
+    <div style="border-top:3px solid var(--primary);margin-top:.8rem;padding-top:.8rem">
+      <div class="cv-sec">Experiencia profesional</div>
+      <div class="cv-item">
+        <b>Ayudante de cocina &mdash; Cafetería Txoko Eder, Bilbao (2023 – actualidad)</b>
+        <span>Preparación de pintxos, ensaladas, platos del día y postres. Gestión de la partida fría.</span>
+      </div>
+      <div class="cv-item">
+        <b>Prácticas en cocina &mdash; Hotel Pensión Begoña, Bilbao (2021 – 2023)</b>
+        <span>Colaboración en cocina caliente y fría. Apoyo en elaboración de menús diarios.</span>
+      </div>
+      <div class="cv-sec">Formación</div>
+      <div class="cv-item">
+        <b>FP Grado Medio en Cocina y Gastronomía (2021)</b>
+        <span>IES Koldo Mitxelena, Donostia-San Sebastián</span>
+      </div>
+      <div class="cv-sec">Habilidades</div>
+      <div class="cv-skills">
+        <span class="cv-skill">Cocina caliente y fría</span>
+        <span class="cv-skill">Repostería básica</span>
+        <span class="cv-skill">Certificado manipulación alimentos</span>
+        <span class="cv-skill">Trabajo en equipo</span>
+        <span class="cv-skill">Organización</span>
+      </div>
+      <div class="cv-sec">Idiomas</div>
+      <div style="font-size:.82rem">Castellano (nativo) &nbsp;·&nbsp; Euskera B2 &nbsp;·&nbsp; Inglés A2</div>
+    </div>
+  </div>
+
+  <!-- CV Masculino -->
+  <div class="cv-preview" id="cv-M">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem">
+      <div class="cv-h" style="flex:1;border-bottom:none;padding-bottom:0">
+        <div class="cv-name">Carlos Martínez Ruiz</div>
+        <div class="cv-job-title">Cocinero</div>
+        <div class="cv-contact">📞 645 789 012 &nbsp;·&nbsp; ✉️ carlos.martinez@gmail.com &nbsp;·&nbsp; 📍 Bilbao</div>
+      </div>
+      <span class="pdf-badge" style="font-size:.8rem;padding:.25rem .6rem">📄 CV_Carlos_Martinez.pdf</span>
+    </div>
+    <div style="border-top:3px solid var(--primary);margin-top:.8rem;padding-top:.8rem">
+      <div class="cv-sec">Experiencia profesional</div>
+      <div class="cv-item">
+        <b>Cocinero de partida &mdash; Restaurante El Txoko, Bilbao (2020 – actualidad)</b>
+        <span>Cocina mediterránea y vasca. Gestión de platos calientes. Coordinación de equipo de 4 personas.</span>
+      </div>
+      <div class="cv-item">
+        <b>Ayudante de cocina &mdash; Bar Pintxos Zorrotzaurre, Bilbao (2018 – 2020)</b>
+        <span>Elaboración de pintxos calientes y fríos. Gestión de pedidos y control de stock.</span>
+      </div>
+      <div class="cv-sec">Formación</div>
+      <div class="cv-item">
+        <b>FP Grado Superior en Hostelería y Turismo (2018)</b>
+        <span>Escuela de Hostelería de Bilbao</span>
+      </div>
+      <div class="cv-sec">Habilidades</div>
+      <div class="cv-skills">
+        <span class="cv-skill">Cocina vasca y mediterránea</span>
+        <span class="cv-skill">Parrilla</span>
+        <span class="cv-skill">Gestión de equipos</span>
+        <span class="cv-skill">APPCC / Higiene alimentaria</span>
+        <span class="cv-skill">Creatividad culinaria</span>
+      </div>
+      <div class="cv-sec">Idiomas</div>
+      <div style="font-size:.82rem">Castellano (nativo) &nbsp;·&nbsp; Euskera A2 &nbsp;·&nbsp; Inglés B1</div>
+    </div>
+  </div>
+
+  <!-- Formulario de correo -->
+  <h3 style="font-size:1rem;font-weight:700;margin-bottom:.75rem">2. Redacta el correo de candidatura</h3>
+  <p style="font-size:.88rem;color:var(--muted);margin-bottom:1rem">Rellena todos los campos como si fuera un correo real. Luego adjunta el CV y pulsa "Evaluar mi correo".</p>
+
+  <div class="sim-form" id="sim-email-form">
+    <div class="sim-form-head">
+      <span>✉️</span>
+      <h3>Nuevo mensaje &mdash; Candidatura a Cocinero/a</h3>
+    </div>
+
+    <div class="form-field">
+      <span class="form-label">Para</span>
+      <input class="form-input" id="sim-to" type="email" placeholder="Escribe el email del destinatario...">
+    </div>
+
+    <div class="form-field">
+      <span class="form-label">Asunto</span>
+      <input class="form-input" id="sim-subject" type="text" placeholder="Escribe un asunto profesional...">
+    </div>
+
+    <div class="form-field" style="align-items:stretch">
+      <span class="form-label" style="padding-top:.5rem">Mensaje</span>
+      <textarea class="form-textarea" id="sim-body" placeholder="Escribe aquí el cuerpo del correo: saludo, presentación, motivación, cierre y firma..."></textarea>
+    </div>
+
+    <div class="form-footer">
+      <button class="btn btn-primary" onclick="evaluateEmail()">📤 Evaluar mi correo</button>
+      <button class="attach-btn" id="attach-btn" onclick="attachCV()">📎 Adjuntar CV (PDF)</button>
+      <button class="btn" style="background:#f1f5f9;color:var(--muted)" onclick="resetSimulator()">🔄 Borrar todo</button>
+    </div>
+    <div class="att-display" id="att-display" style="padding:0 1.25rem .75rem"></div>
+  </div>
+
+  <div class="sim-result" id="sim-result"></div>
+</section>
+
+
+<script>
+/* ─── NAVEGACIÓN ─── */
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+/* ─── ACCORDION ─── */
+function toggleStep(el) {
+  const card = el.closest('.step-card');
+  card.classList.toggle('open');
+}
+function openAllSteps() {
+  document.querySelectorAll('.step-card').forEach(c => c.classList.add('open'));
+}
+
+/* ─── TEST ─── */
+const CORRECT = { q1:'b', q2:'b', q3:'c', q4:'b', q5:'a', q6:'c' };
+const FEEDBACK = {
+  q1: {
+    ok:  '✅ Correcto. El asunto debe mencionar el puesto exacto y tu nombre completo. Así la empresa te identifica de inmediato entre cientos de correos.',
+    err: '❌ El asunto debe ser claro y profesional. Incluye siempre: "Candidatura a [puesto] – [Tu nombre]".'
+  },
+  q2: {
+    ok:  '✅ Exacto. El PDF conserva el diseño en cualquier dispositivo y transmite mayor profesionalidad que un documento Word.',
+    err: '❌ La principal razón es que el PDF mantiene el formato igual en todos los dispositivos, evitando que el CV se vea distorsionado.'
+  },
+  q3: {
+    ok:  '✅ Perfecto. Un nombre claro con el apellido permite identificar el archivo de inmediato. Sin espacios, sin versiones.',
+    err: '❌ El nombre del archivo debe ser profesional y permitir identificarlo fácilmente: CV_Nombre_Apellido.pdf'
+  },
+  q4: {
+    ok:  '✅ Muy bien. "Estimado/a señor/a:" es el saludo estándar en un correo profesional de candidatura.',
+    err: '❌ En un correo profesional el saludo debe ser formal. Lo correcto es "Estimado/a señor/a:" o "Estimada señora:" si conoces el género.'
+  },
+  q5: {
+    ok:  '✅ Correcto. Antes de enviar debes revisar el destinatario, el asunto, el contenido del correo y que el CV esté adjunto.',
+    err: '❌ Hay que revisar todo: destinatario correcto, asunto profesional, cuerpo completo, CV adjunto en PDF y sin faltas de ortografía.'
+  },
+  q6: {
+    ok:  '✅ Exacto. El número de teléfono va en la firma, al final del cuerpo, junto a tu nombre. Así la empresa puede localizarte fácilmente.',
+    err: '❌ El teléfono debe ir en la firma del correo (al final del cuerpo), aunque también aparezca en el CV adjunto. No lo pongas en el asunto.'
+  }
+};
+
+const selections = {};
+
+function selectOpt(el, qid, opt) {
+  const block = document.querySelector(`.q-block[data-qid="${qid}"]`);
+  if (block.classList.contains('evaluated')) return;
+  block.querySelectorAll('.q-opt').forEach(o => {
+    o.classList.remove('selected');
+    o.querySelector('.q-radio').textContent = '';
+  });
+  el.classList.add('selected');
+  el.querySelector('.q-radio').textContent = '●';
+  selections[qid] = opt;
+}
+
+function submitQuiz() {
+  const qids = ['q1','q2','q3','q4','q5','q6'];
+  const optMap = { a:0, b:1, c:2, d:3 };
+  let score = 0;
+
+  qids.forEach(qid => {
+    const block = document.querySelector(`.q-block[data-qid="${qid}"]`);
+    const selected = selections[qid];
+    const correct = CORRECT[qid];
+    const opts = block.querySelectorAll('.q-opt');
+    const fb = document.getElementById('fb-' + qid);
+
+    opts.forEach((o, i) => {
+      const letter = ['a','b','c','d'][i];
+      o.classList.add('locked');
+      if (letter === correct) o.classList.add('correct');
+      else if (letter === selected && selected !== correct) o.classList.add('incorrect');
+    });
+
+    block.classList.add('evaluated');
+    fb.classList.add('show');
+
+    if (selected === correct) {
+      score++;
+      fb.textContent = FEEDBACK[qid].ok;
+      fb.classList.add('ok');
+    } else {
+      fb.textContent = FEEDBACK[qid].err;
+      fb.classList.add('err');
+    }
+  });
+
+  showScore(score);
+}
+
+function showScore(score) {
+  const box = document.getElementById('scoreBox');
+  const circle = document.getElementById('scoreCircle');
+  const title = document.getElementById('scoreTitle');
+  const msg = document.getElementById('scoreMsg');
+
+  box.style.display = 'block';
+  circle.textContent = score + '/6';
+  circle.className = 'score-circle';
+
+  if (score === 6) {
+    circle.classList.add('a');
+    title.textContent = '¡Excelente! 🎉';
+    msg.textContent = 'Has respondido correctamente todas las preguntas. Estás listo/a para el simulador.';
+  } else if (score >= 4) {
+    circle.classList.add('b');
+    title.textContent = 'Muy bien 👍';
+    msg.textContent = 'Casi lo tienes. Repasa las respuestas incorrectas y vuelve a intentarlo.';
+  } else if (score >= 2) {
+    circle.classList.add('c');
+    title.textContent = 'Puedes mejorar 📖';
+    msg.textContent = 'Vuelve al tutorial, repasa los pasos con calma y prueba otra vez.';
+  } else {
+    circle.classList.add('d');
+    title.textContent = 'Necesitas repasar 📚';
+    msg.textContent = 'No te preocupes. Lee el tutorial desde el principio y vuelve al test cuando estés listo/a.';
+  }
+
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function resetQuiz() {
+  Object.keys(selections).forEach(k => delete selections[k]);
+  document.querySelectorAll('.q-block').forEach(b => {
+    b.classList.remove('evaluated');
+    b.querySelectorAll('.q-opt').forEach(o => {
+      o.classList.remove('selected','correct','incorrect','locked');
+      o.querySelector('.q-radio').textContent = '';
+    });
+    const fb = b.querySelector('.q-feedback');
+    fb.className = 'q-feedback';
+    fb.textContent = '';
+  });
+  const box = document.getElementById('scoreBox');
+  box.style.display = 'none';
+}
+
+/* ─── SIMULADOR ─── */
+let cvAttached = false;
+let selectedGender = null;
+
+function selectGender(gender) {
+  selectedGender = gender;
+  document.querySelectorAll('.gender-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelector(`.gender-btn[data-gender="${gender}"]`).classList.add('selected');
+  document.querySelectorAll('.cv-preview').forEach(c => c.classList.remove('show'));
+  document.getElementById('cv-' + gender).classList.add('show');
+  // Reset adjunto al cambiar perfil
+  cvAttached = false;
+  const btn = document.getElementById('attach-btn');
+  btn.classList.remove('attached');
+  btn.innerHTML = '📎 Adjuntar CV (PDF)';
+  document.getElementById('att-display').innerHTML = '';
+  document.getElementById('sim-result').classList.remove('show');
+}
+
+function attachCV() {
+  if (!selectedGender) {
+    alert('Primero selecciona tu perfil (👩 mujer o 👨 hombre).');
+    return;
+  }
+  cvAttached = true;
+  const name = selectedGender === 'F' ? 'CV_Lucia_Fernandez.pdf' : 'CV_Carlos_Martinez.pdf';
+  const btn = document.getElementById('attach-btn');
+  btn.innerHTML = '✅ ' + name + ' (adjuntado)';
+  btn.classList.add('attached');
+  document.getElementById('att-display').innerHTML =
+    '<span class="att-chip" style="margin:.25rem 0;display:inline-flex">📎 ' + name + ' <span class="pdf-badge" style="margin-left:.3rem">PDF</span></span>';
+}
+
+function evaluateEmail() {
+  if (!selectedGender) {
+    alert('Por favor, selecciona primero tu perfil (👩 mujer o 👨 hombre).');
+    return;
+  }
+
+  const to = document.getElementById('sim-to').value.trim().toLowerCase();
+  const subject = document.getElementById('sim-subject').value.trim().toLowerCase();
+  const body = document.getElementById('sim-body').value.trim().toLowerCase();
+
+  const isFemale = selectedGender === 'F';
+  const results = [];
+
+  // 1. Destinatario
+  const toOk = to.includes('labodega') || to.includes('bodegadelpuerto') || (to.includes('rrhh') && to.includes('bodega'));
+  results.push({
+    ok: toOk,
+    label: 'Destinatario correcto',
+    desc: 'El correo se dirige a rrhh@labodegadelpuerto.es',
+    tip: 'Copia exactamente el email de la oferta: rrhh@labodegadelpuerto.es'
+  });
+
+  // 2. Asunto menciona el puesto
+  const subjectPuesto = subject.includes('cociner') || subject.includes('candidatura') || subject.includes('cocina') || subject.includes('lbdp');
+  results.push({
+    ok: subjectPuesto,
+    label: 'El asunto menciona el puesto',
+    desc: 'El asunto incluye "cocinero/a", "candidatura" o la referencia LBDP-COC-2026',
+    tip: 'El asunto debe mencionar el puesto exacto. Ejemplo: "Candidatura a Cocinero/a Ref. LBDP-COC-2026 – [Tu nombre]"'
+  });
+
+  // 3. Asunto incluye nombre
+  const nameInSubject = isFemale
+    ? (subject.includes('lucía') || subject.includes('lucia') || subject.includes('fernández') || subject.includes('fernandez') || subject.includes('garcía') || subject.includes('garcia'))
+    : (subject.includes('carlos') || subject.includes('martínez') || subject.includes('martinez') || subject.includes('ruiz'));
+  results.push({
+    ok: nameInSubject,
+    label: 'El asunto incluye tu nombre',
+    desc: 'Tu nombre aparece en el asunto para que te identifiquen fácilmente',
+    tip: 'Añade tu nombre completo en el asunto: "Candidatura a Cocinero/a – ' + (isFemale ? 'Lucía Fernández García' : 'Carlos Martínez Ruiz') + '"'
+  });
+
+  // 4. Saludo formal
+  const greetingOk = body.startsWith('estimado') || body.startsWith('estimada') || body.includes('buenos días') || body.includes('buenas tardes') || body.includes('a quien');
+  results.push({
+    ok: greetingOk,
+    label: 'Saludo formal al inicio',
+    desc: 'El correo comienza con un saludo profesional (Estimado/a señor/a:)',
+    tip: 'Empieza siempre con: "Estimado/a señor/a:" o "Estimada señora:" / "Estimado señor:"'
+  });
+
+  // 5. Presentación personal
+  const selfIntro = isFemale
+    ? (body.includes('lucía') || body.includes('lucia') || body.includes('fernández') || body.includes('fernandez') || body.includes('mi nombre') || body.includes('me llamo') || body.includes('me dirijo'))
+    : (body.includes('carlos') || body.includes('martínez') || body.includes('martinez') || body.includes('mi nombre') || body.includes('me llamo') || body.includes('me dirijo'));
+  results.push({
+    ok: selfIntro,
+    label: 'Te presentas en el cuerpo',
+    desc: 'Incluyes tu nombre o te presentas brevemente',
+    tip: 'Preséntate claramente: "Mi nombre es ' + (isFemale ? 'Lucía Fernández García' : 'Carlos Martínez Ruiz') + ' y..."'
+  });
+
+  // 6. Menciona empresa o puesto
+  const mentionsJob = body.includes('bodega') || body.includes('restaurante') || body.includes('oferta') || body.includes('puesto') || body.includes('cociner') || body.includes('lbdp');
+  results.push({
+    ok: mentionsJob,
+    label: 'Menciona la empresa o la oferta',
+    desc: 'El correo hace referencia a La Bodega del Puerto o al puesto de cocinero/a',
+    tip: 'Personaliza el correo mencionando la empresa o el puesto: "el puesto de cocinero/a en La Bodega del Puerto"'
+  });
+
+  // 7. Cierre profesional
+  const closingOk = body.includes('atentamente') || body.includes('cordialmente') || body.includes('un saludo') || body.includes('saludos') || body.includes('en espera') || body.includes('quedo a su disposición') || body.includes('quedo a su');
+  results.push({
+    ok: closingOk,
+    label: 'Cierre y despedida profesional',
+    desc: 'El correo termina con una fórmula de despedida formal',
+    tip: 'Cierra siempre con "Atentamente," o "Cordialmente," seguido de tu nombre y datos de contacto.'
+  });
+
+  // 8. CV adjunto
+  results.push({
+    ok: cvAttached,
+    label: 'CV adjuntado en PDF',
+    desc: 'Has adjuntado el archivo PDF de tu CV antes de enviar',
+    tip: 'No olvides pulsar el botón 📎 "Adjuntar CV (PDF)" antes de evaluar. ¡Es el error más frecuente!'
+  });
+
+  renderSimResult(results);
+}
+
+function renderSimResult(results) {
+  const passed = results.filter(r => r.ok).length;
+  const total = results.length;
+  const pct = Math.round((passed / total) * 100);
+
+  let color, emoji, title, msg;
+  if (passed >= 7) { color='#10b981'; emoji='🎉'; title='¡Correo excelente!'; msg='Has cumplido ' + passed + ' de ' + total + ' criterios profesionales. ¡Puedes enviarlo con confianza!'; }
+  else if (passed >= 5) { color='#2563eb'; emoji='👍'; title='Buen correo, casi perfecto'; msg='Tienes ' + passed + ' de ' + total + ' criterios. Revisa los puntos en rojo y mejorarás mucho.'; }
+  else if (passed >= 3) { color='#f59e0b'; emoji='📝'; title='Puedes mejorarlo'; msg='Solo ' + passed + ' de ' + total + ' criterios cumplidos. Lee el tutorial y vuelve a intentarlo.'; }
+  else { color='#ef4444'; emoji='📚'; title='Necesita bastante trabajo'; msg=passed + ' de ' + total + ' criterios. Repasa el tutorial paso a paso antes de continuar.'; }
+
+  let html = `
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap">
+      <div style="background:${color};color:#fff;border-radius:50%;width:72px;height:72px;display:flex;align-items:center;justify-content:center;flex-direction:column;flex-shrink:0">
+        <div style="font-size:1.4rem;font-weight:800;line-height:1">${passed}</div>
+        <div style="font-size:.62rem;opacity:.9">de ${total}</div>
+      </div>
+      <div>
+        <div style="font-size:1.1rem;font-weight:800">${emoji} ${title}</div>
+        <div style="color:var(--muted);font-size:.88rem;margin-top:.2rem">${msg}</div>
+      </div>
+    </div>
+  `;
+
+  results.forEach(r => {
+    html += `
+      <div class="criteria-item">
+        <span class="ci-icon">${r.ok ? '✅' : '❌'}</span>
+        <div class="ci-text">
+          <strong>${r.label}</strong>
+          <span>${r.ok ? r.desc : r.tip}</span>
+        </div>
+      </div>
+    `;
+  });
+
+  if (passed < 8) {
+    html += `<div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)">
+      <button class="btn btn-outline" onclick="resetSimulator()">🔄 Intentar de nuevo</button>
+    </div>`;
+  } else {
+    html += `<div class="box ok" style="margin-top:1rem"><span class="bi">🎓</span><div><strong>¡Lo has conseguido!</strong> Tu correo cumple todos los criterios de un correo profesional de candidatura. Estás listo/a para el mercado laboral digital.</div></div>`;
+  }
+
+  const container = document.getElementById('sim-result');
+  container.innerHTML = html;
+  container.classList.add('show');
+  container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function resetSimulator() {
+  cvAttached = false;
+  document.getElementById('sim-to').value = '';
+  document.getElementById('sim-subject').value = '';
+  document.getElementById('sim-body').value = '';
+  const btn = document.getElementById('attach-btn');
+  btn.innerHTML = '📎 Adjuntar CV (PDF)';
+  btn.classList.remove('attached');
+  document.getElementById('att-display').innerHTML = '';
+  document.getElementById('sim-result').classList.remove('show');
+  document.getElementById('sim-result').innerHTML = '';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Competencias Digitales · Búsqueda de Empleo</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─────────────────────────────── */
+:root {
+  --bg:       #f4f1eb;
+  --paper:    #fffef9;
+  --ink:      #1c1814;
+  --ink-soft: #6b6258;
+  --rule:     #ddd8ce;
+  --shadow:   rgba(28,24,20,.10);
+
+  --email: #0e7490; --email-l: #daf2f9; --email-d: #075e78;
+  --ofi:   #7c3aed; --ofi-l:   #ede9fe; --ofi-d:   #5b21b6;
+  --emp:   #b45309; --emp-l:   #fef3c7; --emp-d:   #92400e;
+}
+
+/* ─── RESET ──────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── NOISE TEXTURE ─────────────────────── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* ─── NAV ────────────────────────────────── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(244,241,235,.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1.5px solid var(--rule);
+  padding: 0 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 58px;
+}
+.nav-brand { display: flex; align-items: center; gap: 10px; }
+.nav-badge {
+  font-family: 'Fraunces', serif;
+  font-size: 11px; font-weight: 600; font-style: italic;
+  color: var(--email);
+  background: var(--email-l);
+  padding: 3px 10px; border-radius: 20px;
+}
+.nav-title { font-size: 13px; font-weight: 700; color: var(--ink); letter-spacing: -.2px; }
+.nav-meta { font-size: 11px; color: var(--ink-soft); font-weight: 500; display: flex; gap: 16px; align-items: center; }
+.nav-dot { color: var(--rule); }
+
+/* ─── HERO ───────────────────────────────── */
+.hero {
+  position: relative; z-index: 1;
+  padding: 72px 40px 56px;
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+}
+.hero-label {
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .22em; color: var(--ink-soft);
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.hero-label::before { content: ''; width: 28px; height: 2px; background: var(--email); }
+.hero-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 700; line-height: 1.05; letter-spacing: -.5px;
+  color: var(--ink);
+}
+.hero-title em { font-style: italic; font-weight: 300; color: var(--email); }
+.hero-desc {
+  margin-top: 18px;
+  font-size: 15px; line-height: 1.7; color: var(--ink-soft);
+  font-weight: 400; max-width: 440px;
+}
+.hero-cta { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--ink); color: white;
+  font-size: 13px; font-weight: 700; letter-spacing: .02em;
+  padding: 12px 24px; border-radius: 50px;
+  text-decoration: none;
+  transition: transform .18s, box-shadow .18s;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(28,24,20,.2); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 600; color: var(--ink-soft);
+  text-decoration: none; padding: 12px 0;
+  border-bottom: 1.5px solid var(--rule);
+  transition: color .18s, border-color .18s;
+}
+.btn-secondary:hover { color: var(--ink); border-color: var(--ink); }
+
+/* hero stats */
+.hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-self: start; }
+.stat-card {
+  background: var(--paper);
+  border: 1.5px solid var(--rule);
+  border-radius: 14px;
+  padding: 20px 22px;
+  transition: transform .2s, box-shadow .2s;
+}
+.stat-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px var(--shadow); }
+.stat-card:first-child {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; gap: 20px;
+  background: var(--ink); color: white;
+}
+.stat-num { font-family: 'Fraunces', serif; font-size: 42px; font-weight: 700; line-height: 1; color: var(--email); }
+.stat-card:first-child .stat-num { color: white; }
+.stat-label { font-size: 11px; font-weight: 600; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .1em; margin-top: 4px; }
+.stat-card:first-child .stat-label { color: rgba(255,255,255,.6); }
+
+/* ─── SECTION ────────────────────────────── */
+.section {
+  position: relative; z-index: 1;
+  max-width: 1200px; margin: 0 auto;
+  padding: 0 40px 80px;
+}
+.section-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 28px; padding-bottom: 16px;
+  border-bottom: 2px solid var(--ink);
+}
+.section-title { font-family: 'Fraunces', serif; font-size: 28px; font-weight: 700; letter-spacing: -.3px; }
+.section-title em { font-style: italic; font-weight: 300; color: var(--email); }
+.section-sub { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; color: var(--ink-soft); }
+
+/* ─── GRID ───────────────────────────────── */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+
+/* ─── VCARD ──────────────────────────────── */
+.vcard {
+  background: var(--paper);
+  border: 1.5px solid var(--rule);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  transition: transform .22s cubic-bezier(.34,1.56,.64,1), box-shadow .22s;
+  position: relative;
+}
+.vcard::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 5px;
+  border-radius: 16px 16px 0 0;
+}
+.vcard:hover { transform: translateY(-5px); box-shadow: 0 16px 40px var(--shadow); }
+
+.vcard-top { padding: 22px 22px 16px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.vcard-icon { width: 52px; height: 52px; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 26px; }
+.vcard-badge { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; padding: 4px 10px; border-radius: 20px; white-space: nowrap; align-self: flex-start; }
+.vcard-body { padding: 0 22px 20px; flex: 1; }
+.vcard-name { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 700; line-height: 1.15; letter-spacing: -.2px; margin-bottom: 8px; }
+.vcard-dates { font-size: 10.5px; font-weight: 600; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+.vcard-desc { font-size: 12.5px; line-height: 1.6; color: var(--ink-soft); }
+
+/* materiales lista */
+.vcard-materiales { padding: 0 22px 16px; }
+.mat-group-label {
+  font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em;
+  color: var(--ink-soft); margin-bottom: 6px; margin-top: 14px;
+}
+.mat-group-label:first-child { margin-top: 0; }
+.mat-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 12px; font-weight: 500; color: var(--ink);
+  text-decoration: none;
+  transition: background .14s, padding-left .14s;
+}
+a.mat-item:hover {
+  color: var(--ink);
+  padding-left: 4px;
+}
+a.mat-item:hover .mat-name { text-decoration: underline; text-underline-offset: 2px; }
+.mat-item:last-child { border-bottom: none; }
+.mat-dot {
+  width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+}
+.mat-name { flex: 1; }
+.mat-tag {
+  margin-left: auto;
+  font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+  padding: 2px 7px; border-radius: 20px;
+  background: var(--rule); color: var(--ink-soft);
+  white-space: nowrap;
+}
+.mat-ext {
+  color: var(--ink-soft); flex-shrink: 0; opacity: .5;
+}
+
+.vcard-footer { padding: 14px 22px; border-top: 1.5px solid var(--rule); background: rgba(244,241,235,.5); }
+.classroom-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 11px 20px; border-radius: 10px;
+  font-size: 13px; font-weight: 700; letter-spacing: .02em;
+  text-decoration: none; color: white;
+  transition: filter .18s, transform .14s;
+  border: none; cursor: pointer;
+}
+.classroom-btn:hover { filter: brightness(1.1); transform: scale(1.02); }
+
+/* ─── TEMAS DE COLOR ─────────────────────── */
+.c-email .vcard-icon { background: var(--email-l); }
+.c-email::before { background: var(--email); }
+.c-email .vcard-badge { background: var(--email-l); color: var(--email); }
+.c-email .classroom-btn { background: var(--email); }
+.c-email .mat-dot { background: var(--email); }
+
+.c-ofi .vcard-icon { background: var(--ofi-l); }
+.c-ofi::before { background: var(--ofi); }
+.c-ofi .vcard-badge { background: var(--ofi-l); color: var(--ofi); }
+.c-ofi .classroom-btn { background: var(--ofi); }
+.c-ofi .mat-dot { background: var(--ofi); }
+
+.c-emp .vcard-icon { background: var(--emp-l); }
+.c-emp::before { background: var(--emp); }
+.c-emp .vcard-badge { background: var(--emp-l); color: var(--emp); }
+.c-emp .classroom-btn { background: var(--emp); }
+.c-emp .mat-dot { background: var(--emp); }
+
+/* ─── CALENDAR STRIP ─────────────────────── */
+.cal-strip {
+  position: relative; z-index: 1;
+  background: var(--ink);
+  padding: 40px;
+}
+.cal-inner { max-width: 1200px; margin: 0 auto; }
+.cal-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; color: white; margin-bottom: 20px; }
+.cal-title em { font-style: italic; font-weight: 300; color: var(--email); opacity: .85; }
+.cal-weeks { display: flex; flex-direction: column; gap: 10px; }
+.cal-week { display: grid; grid-template-columns: 90px repeat(5, 1fr); gap: 6px; align-items: start; }
+.cal-week-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; color: rgba(255,255,255,.4); padding-top: 10px; }
+.cal-day {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 8px; padding: 9px 10px;
+}
+.cal-day.active { cursor: pointer; transition: background .16s; }
+.cal-day.active:hover { background: rgba(255,255,255,.14); }
+.cal-day-date { font-size: 9px; font-weight: 500; color: rgba(255,255,255,.4); margin-bottom: 4px; }
+.cal-day-bar { height: 3px; border-radius: 2px; margin-bottom: 5px; background: rgba(255,255,255,.15); }
+.cal-day-text { font-size: 9.5px; font-weight: 600; color: rgba(255,255,255,.85); line-height: 1.35; }
+.cal-day.off { opacity: .35; }
+
+/* ─── FOOTER ─────────────────────────────── */
+footer {
+  position: relative; z-index: 1;
+  background: var(--paper);
+  border-top: 2px solid var(--ink);
+  padding: 28px 40px;
+}
+.footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.footer-brand { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 700; }
+.footer-brand em { font-style: italic; font-weight: 300; color: var(--email); }
+.footer-info { font-size: 11px; color: var(--ink-soft); font-weight: 500; }
+
+/* ─── ANIMACIONES ────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-label  { animation: fadeUp .5s ease both; }
+.hero-title  { animation: fadeUp .5s .1s ease both; }
+.hero-desc   { animation: fadeUp .5s .2s ease both; }
+.hero-cta    { animation: fadeUp .5s .3s ease both; }
+.hero-stats  { animation: fadeUp .5s .15s ease both; }
+.vcard { animation: fadeUp .4s ease both; }
+.vcard:nth-child(1) { animation-delay: .05s }
+.vcard:nth-child(2) { animation-delay: .1s }
+.vcard:nth-child(3) { animation-delay: .15s }
+
+/* ─── RESPONSIVE ─────────────────────────── */
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
+  .nav-meta { display: none; }
+  .hero { grid-template-columns: 1fr; padding: 40px 20px 32px; gap: 32px; }
+  .hero-stats { grid-template-columns: 1fr 1fr; }
+  .section { padding: 0 20px 48px; }
+  .grid { grid-template-columns: 1fr; }
+  .cal-strip { padding: 32px 20px; }
+  .cal-week { grid-template-columns: 70px repeat(5, 1fr); }
+  footer { padding: 24px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-badge">Zabaltzen-Sartu</div>
+    <div class="nav-title">Competencias Digitales · Búsqueda de Empleo</div>
+  </div>
+  <div class="nav-meta">
+    <span>15–24 junio 2026</span>
+    <span class="nav-dot">·</span>
+    <span>9:30–13:00</span>
+    <span class="nav-dot">·</span>
+    <span>3 bloques · 26 h lectivas</span>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div>
+    <div class="hero-label">Formador: Arkaitz Belaza Delgado</div>
+    <h1 class="hero-title">
+      Competencias<br>
+      <em>Digitales</em><br>
+      para el Empleo
+    </h1>
+    <p class="hero-desc">
+      Un recorrido por las herramientas digitales esenciales para la búsqueda de trabajo: correo electrónico, ofimática y estrategias de empleabilidad online.
+    </p>
+    <div class="hero-cta">
+      <a href="#bloques" class="btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        Ver los bloques
+      </a>
+      <a href="#calendario" class="btn-secondary">
+        Ver calendario
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div>
+        <div class="stat-num">26</div>
+        <div class="stat-label">Horas lectivas</div>
+      </div>
+      <div style="margin-left:auto;opacity:.15">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Bloques</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">23</div>
+      <div class="stat-label">Recursos</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="font-size:32px">Jun</div>
+      <div class="stat-label">15 → 24 · 2026</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── BLOQUES ── -->
+<section class="section" id="bloques">
+  <div class="section-header">
+    <h2 class="section-title">Los <em>bloques</em></h2>
+    <span class="section-sub">3 bloques · Acceso directo a Classroom</span>
+  </div>
+
+  <div class="grid">
+
+    <!-- BLOQUE 1: EMAIL -->
+    <div class="vcard c-email">
+      <div class="vcard-top">
+        <div class="vcard-icon">✉️</div>
+        <span class="vcard-badge">Bloque 1</span>
+      </div>
+      <div class="vcard-body">
+        <div class="vcard-name">El email en la búsqueda de empleo</div>
+        <div class="vcard-dates">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          15–16 junio · 9:30–13:00 h
+        </div>
+        <p class="vcard-desc">Aprende a usar el correo electrónico y Google Drive de forma profesional, practica con simuladores y detecta intentos de estafa digital.</p>
+      </div>
+      <div class="vcard-materiales">
+        <div class="mat-group-label">Materiales</div>
+        <a href="https://drive.google.com/file/d/1UjFLSKyB9HlhbvptVGnQ_xfIiOPx9IHj/view" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Manual de Correo y Drive</span>
+          <span class="mat-tag">Manual</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://sites.google.com/fprofesional.com/ejerciciocorreo/inicio" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Ejercicio simulador Correo</span>
+          <span class="mat-tag">Práctica</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://sites.google.com/fprofesional.com/que-hacer-en-caso-de-estafa/inicio" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Simulador Estafa por Correo</span>
+          <span class="mat-tag">Práctica</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://classroom.google.com/c/ODY3NTUxNDgxNjUy/m/ODY3Nzc0OTEzNTA0/details" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Enviar el CV por correo electrónico</span>
+          <span class="mat-tag">Práctica</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <div class="mat-group-label">Evaluación</div>
+        <a href="https://classroom.google.com/c/ODY3NTUxNDgxNjUy/m/ODY3NTUxNDgxNzU1/details" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Cuestionario GMAIL y correo electrónico</span>
+          <span class="mat-tag">Test</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+      <div class="vcard-footer">
+        <a href="https://classroom.google.com/w/ODY3NTUxNDgxNjUy/t/ODY3NTUxNDgxNjY1" target="_blank" class="classroom-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Ver tema en Classroom
+        </a>
+      </div>
+    </div>
+
+    <!-- BLOQUE 2: OFIMÁTICA -->
+    <div class="vcard c-ofi">
+      <div class="vcard-top">
+        <div class="vcard-icon">🖥️</div>
+        <span class="vcard-badge">Bloque 2</span>
+      </div>
+      <div class="vcard-body">
+        <div class="vcard-name">Ofimática en la búsqueda de empleo</div>
+        <div class="vcard-dates">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          17–22 junio · 9:30–13:00 h
+        </div>
+        <p class="vcard-desc">Domina el procesador de textos para crear documentos profesionales y mejora tu velocidad y precisión con ejercicios de mecanografía.</p>
+      </div>
+      <div class="vcard-materiales">
+        <div class="mat-group-label">Procesador de textos</div>
+        <a href="https://classroom.google.com/c/ODY3NTUxNDgxNjUy/m/ODY3NTUxNDgxNzIw/details" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Manual de Ofimática</span>
+          <span class="mat-tag">Manual</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://classroom.google.com/c/ODY3NTUxNDgxNjUy/m/ODY3NTUxNDgxNzIz/details" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Ejercicio Word 1</span>
+          <span class="mat-tag">Práctica</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://classroom.google.com/c/ODY3NTUxNDgxNjUy/m/ODY3NTUxNDgxNzI0/details" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Ejercicio Word 2</span>
+          <span class="mat-tag">Práctica</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://classroom.google.com/c/ODY3NTUxNDgxNjUy/m/ODY3NTUxNDgxNzI1/details" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Ejercicio Word 3 – Insertar</span>
+          <span class="mat-tag">Práctica</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <div class="mat-group-label">Mecanografía</div>
+        <a href="https://classroom.google.com/c/ODY3NTUxNDgxNjUy/m/ODY3NTUxNDgxNzI4/details" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Manual de Mecanografía</span>
+          <span class="mat-tag">Manual</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://www.edclub.com/es/library/el-mundo-de-la-mecanograf%C3%ADa" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Curso Mecanografía</span>
+          <span class="mat-tag">Práctica</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <div class="mat-group-label">Evaluaciones</div>
+        <a href="https://classroom.google.com/c/ODY3NTUxNDgxNjUy/m/ODY3NTUxNDgxNzIx/details" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Evaluación Ofimática</span>
+          <span class="mat-tag">Test</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://classroom.google.com/c/ODY3NTUxNDgxNjUy/m/ODY3NTUxNDgxNzI5/details" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Evaluación Mecanografía</span>
+          <span class="mat-tag">Test</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+      <div class="vcard-footer">
+        <a href="https://classroom.google.com/w/ODY3NTUxNDgxNjUy/t/ODY3NTUxNDgxNjY3" target="_blank" class="classroom-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Ver tema en Classroom
+        </a>
+      </div>
+    </div>
+
+    <!-- BLOQUE 3: TALLER DE EMPLEO -->
+    <div class="vcard c-emp">
+      <div class="vcard-top">
+        <div class="vcard-icon">💼</div>
+        <span class="vcard-badge">Bloque 3</span>
+      </div>
+      <div class="vcard-body">
+        <div class="vcard-name">Taller de empleo</div>
+        <div class="vcard-dates">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          23–24 junio · 9:30–13:00 / 11:00 h
+        </div>
+        <p class="vcard-desc">Explora el ecosistema digital de búsqueda de empleo, aprende a usar Lanbide y mejora tu CV y tus habilidades para la entrevista.</p>
+      </div>
+      <div class="vcard-materiales">
+        <div class="mat-group-label">Recursos digitales</div>
+        <a href="https://sites.google.com/fprofesional.com/ecosistema-digital-en-la-bsque/inicio" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Ecosistema digital búsqueda de empleo</span>
+          <span class="mat-tag">Guía</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://sites.google.com/fprofesional.com/tallerdeempleabilidad/inicio" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Taller de empleabilidad</span>
+          <span class="mat-tag">Práctica</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://drive.google.com/file/d/1kRBLKJ3ers2KEIssNB2sbUM4LQy58f1B/view" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Navega hacia el empleo</span>
+          <span class="mat-tag">Guía</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://drive.google.com/file/d/1S37bAALhd7PrOjCb4KTF8rMli0jTrQpE/view" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Certificados de Profesionalidad Lanbide</span>
+          <span class="mat-tag">Guía</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://sites.google.com/fprofesional.com/simuladorlanbide/inicio" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Simulador Lanbide</span>
+          <span class="mat-tag">Práctica</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <div class="mat-group-label">Entrevista y CV</div>
+        <a href="https://sites.google.com/fprofesional.com/preparaentrevista/inicio" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Preparación Entrevista</span>
+          <span class="mat-tag">Práctica</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://sites.google.com/fprofesional.com/adaptauncvalaoferta/inicio" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Adapta un CV a la oferta</span>
+          <span class="mat-tag">Práctica</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <div class="mat-group-label">Evaluaciones</div>
+        <a href="https://classroom.google.com/c/ODY3NTUxNDgxNjUy/m/ODY3NTUxNDgxNzYz/details" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Evaluación Empleo parte 1</span>
+          <span class="mat-tag">Test</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://classroom.google.com/c/ODY3NTUxNDgxNjUy/m/ODY3NTUxNDgxNzY3/details" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Evaluación Empleo parte 2</span>
+          <span class="mat-tag">Test</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://classroom.google.com/c/ODY3NTUxNDgxNjUy/m/ODY3NTUxNDgxNzcx/details" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Cuestionario acceso Lanbide</span>
+          <span class="mat-tag">Test</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+      <div class="vcard-footer">
+        <a href="https://classroom.google.com/w/ODY3NTUxNDgxNjUy/t/ODY3NTUxNDgxNjY4" target="_blank" class="classroom-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Ver tema en Classroom
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── CALENDARIO ── -->
+<div class="cal-strip" id="calendario">
+  <div class="cal-inner">
+    <div class="cal-title">Calendario del <em>curso</em></div>
+    <div class="cal-weeks">
+
+      <!-- Semana 1: 15-19 junio -->
+      <div class="cal-week">
+        <div class="cal-week-label">Semana 1</div>
+        <div class="cal-day active" style="color:var(--email)">
+          <div class="cal-day-date">Lun 15</div>
+          <div class="cal-day-bar has-color"></div>
+          <div class="cal-day-text">Email · Manual Correo y Drive</div>
+        </div>
+        <div class="cal-day active" style="color:var(--email)">
+          <div class="cal-day-date">Mar 16</div>
+          <div class="cal-day-bar has-color"></div>
+          <div class="cal-day-text">Email · Simuladores + Cuestionario</div>
+        </div>
+        <div class="cal-day active" style="color:var(--ofi)">
+          <div class="cal-day-date">Mié 17</div>
+          <div class="cal-day-bar has-color"></div>
+          <div class="cal-day-text">Ofimática · Manual + Word 1</div>
+        </div>
+        <div class="cal-day active" style="color:var(--ofi)">
+          <div class="cal-day-date">Jue 18</div>
+          <div class="cal-day-bar has-color"></div>
+          <div class="cal-day-text">Ofimática · Word 2 y 3</div>
+        </div>
+        <div class="cal-day active" style="color:var(--ofi)">
+          <div class="cal-day-date">Vie 19</div>
+          <div class="cal-day-bar has-color"></div>
+          <div class="cal-day-text">Ofimática · Mecanografía</div>
+        </div>
+      </div>
+
+      <!-- Semana 2: 22-24 junio -->
+      <div class="cal-week">
+        <div class="cal-week-label">Semana 2</div>
+        <div class="cal-day active" style="color:var(--ofi)">
+          <div class="cal-day-date">Lun 22</div>
+          <div class="cal-day-bar has-color"></div>
+          <div class="cal-day-text">Ofimática · Evaluaciones</div>
+        </div>
+        <div class="cal-day active" style="color:var(--emp)">
+          <div class="cal-day-date">Mar 23</div>
+          <div class="cal-day-bar has-color"></div>
+          <div class="cal-day-text">Empleo · Ecosistema + Lanbide</div>
+        </div>
+        <div class="cal-day active" style="color:var(--emp)">
+          <div class="cal-day-date">Mié 24</div>
+          <div class="cal-day-bar has-color"></div>
+          <div class="cal-day-text">Empleo · CV + Entrevista + Evaluaciones · 9:30–11:00</div>
+        </div>
+        <div class="cal-day off">
+          <div class="cal-day-date">Jue 25</div>
+          <div class="cal-day-bar"></div>
+          <div class="cal-day-text" style="color:rgba(255,255,255,.3)">—</div>
+        </div>
+        <div class="cal-day off">
+          <div class="cal-day-date">Vie 26</div>
+          <div class="cal-day-bar"></div>
+          <div class="cal-day-text" style="color:rgba(255,255,255,.3)">—</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">Competencias <em>Digitales</em> · Búsqueda de Empleo</div>
+    <div class="footer-info">Arkaitz Belaza Delgado · Zabaltzen-Sartu · 15–24 junio 2026 · 9:30–13:00</div>
+  </div>
+</footer>
+
+</body>
+</html>
