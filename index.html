@@ -181,17 +181,28 @@ nav {
   padding: 6px 0;
   border-bottom: 1px solid var(--rule);
   font-size: 12px; font-weight: 500; color: var(--ink);
+  text-decoration: none;
+  transition: background .14s, padding-left .14s;
 }
+a.mat-item:hover {
+  color: var(--ink);
+  padding-left: 4px;
+}
+a.mat-item:hover .mat-name { text-decoration: underline; text-underline-offset: 2px; }
 .mat-item:last-child { border-bottom: none; }
 .mat-dot {
   width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
 }
+.mat-name { flex: 1; }
 .mat-tag {
   margin-left: auto;
   font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
   padding: 2px 7px; border-radius: 20px;
   background: var(--rule); color: var(--ink-soft);
   white-space: nowrap;
+}
+.mat-ext {
+  color: var(--ink-soft); flex-shrink: 0; opacity: .5;
 }
 
 .vcard-footer { padding: 14px 22px; border-top: 1.5px solid var(--rule); background: rgba(244,241,235,.5); }
@@ -344,7 +355,7 @@ footer {
       <div class="stat-label">Bloques</div>
     </div>
     <div class="stat-card">
-      <div class="stat-num">22</div>
+      <div class="stat-num">23</div>
       <div class="stat-label">Recursos</div>
     </div>
     <div class="stat-card">
@@ -378,17 +389,50 @@ footer {
         <p class="vcard-desc">Aprende a usar el correo electrónico y Google Drive de forma profesional, practica con simuladores y detecta intentos de estafa digital.</p>
       </div>
       <div class="vcard-materiales">
+        <div class="mat-group-label">Día 1 — Primeros pasos</div>
+        <a href="recuperar-contrasena-gmail.html" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Recuperar contraseña de Gmail</span>
+          <span class="mat-tag">Guía</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
         <div class="mat-group-label">Materiales</div>
-        <div class="mat-item"><span class="mat-dot"></span> Manual de Correo y Drive <span class="mat-tag">Manual</span></div>
-        <div class="mat-item"><span class="mat-dot"></span> Ejercicio simulador Correo <span class="mat-tag">Práctica</span></div>
-        <div class="mat-item"><span class="mat-dot"></span> Simulador Estafa por Correo <span class="mat-tag">Práctica</span></div>
+        <a href="https://drive.google.com/file/d/1UjFLSKyB9HlhbvptVGnQ_xfIiOPx9IHj/view" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Manual de Correo y Drive</span>
+          <span class="mat-tag">Manual</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://sites.google.com/fprofesional.com/ejerciciocorreo/inicio" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Ejercicio simulador Correo</span>
+          <span class="mat-tag">Práctica</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://sites.google.com/fprofesional.com/que-hacer-en-caso-de-estafa/inicio" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Simulador Estafa por Correo</span>
+          <span class="mat-tag">Práctica</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://classroom.google.com/c/ODY3NTUxNDgxNjUy/m/ODY3Nzc1OTA2ODMz/details" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Enviar el CV por correo electrónico</span>
+          <span class="mat-tag">Práctica</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
         <div class="mat-group-label">Evaluación</div>
-        <div class="mat-item"><span class="mat-dot"></span> Cuestionario GMAIL y correo electrónico <span class="mat-tag">Test</span></div>
+        <a href="https://classroom.google.com/c/ODY3NTUxNDgxNjUy/m/ODY3NTUxNDgxNzU1/details" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Cuestionario GMAIL y correo electrónico</span>
+          <span class="mat-tag">Test</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
       </div>
       <div class="vcard-footer">
-        <a href="https://classroom.google.com/w/ODY3NTUxNDgxNjUy/t/all" target="_blank" class="classroom-btn">
+        <a href="https://classroom.google.com/w/ODY3NTUxNDgxNjUy/t/ODY3NTUxNDgxNjY1" target="_blank" class="classroom-btn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          Acceder al Classroom
+          Ver tema en Classroom
         </a>
       </div>
     </div>
@@ -409,21 +453,61 @@ footer {
       </div>
       <div class="vcard-materiales">
         <div class="mat-group-label">Procesador de textos</div>
-        <div class="mat-item"><span class="mat-dot"></span> Manual de Ofimática <span class="mat-tag">Manual</span></div>
-        <div class="mat-item"><span class="mat-dot"></span> Ejercicio Word 1 <span class="mat-tag">Práctica</span></div>
-        <div class="mat-item"><span class="mat-dot"></span> Ejercicio Word 2 <span class="mat-tag">Práctica</span></div>
-        <div class="mat-item"><span class="mat-dot"></span> Ejercicio Word 3 – Insertar <span class="mat-tag">Práctica</span></div>
+        <a href="https://classroom.google.com/c/ODY3NTUxNDgxNjUy/m/ODY3NTUxNDgxNzIw/details" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Manual de Ofimática</span>
+          <span class="mat-tag">Manual</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://classroom.google.com/c/ODY3NTUxNDgxNjUy/m/ODY3NTUxNDgxNzIz/details" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Ejercicio Word 1</span>
+          <span class="mat-tag">Práctica</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://classroom.google.com/c/ODY3NTUxNDgxNjUy/m/ODY3NTUxNDgxNzI0/details" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Ejercicio Word 2</span>
+          <span class="mat-tag">Práctica</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://classroom.google.com/c/ODY3NTUxNDgxNjUy/m/ODY3NTUxNDgxNzI1/details" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Ejercicio Word 3 – Insertar</span>
+          <span class="mat-tag">Práctica</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
         <div class="mat-group-label">Mecanografía</div>
-        <div class="mat-item"><span class="mat-dot"></span> Manual de Mecanografía <span class="mat-tag">Manual</span></div>
-        <div class="mat-item"><span class="mat-dot"></span> Curso Mecanografía <span class="mat-tag">Práctica</span></div>
+        <a href="https://classroom.google.com/c/ODY3NTUxNDgxNjUy/m/ODY3NTUxNDgxNzI4/details" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Manual de Mecanografía</span>
+          <span class="mat-tag">Manual</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://www.edclub.com/es/library/el-mundo-de-la-mecanograf%C3%ADa" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Curso Mecanografía</span>
+          <span class="mat-tag">Práctica</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
         <div class="mat-group-label">Evaluaciones</div>
-        <div class="mat-item"><span class="mat-dot"></span> Evaluación Ofimática <span class="mat-tag">Test</span></div>
-        <div class="mat-item"><span class="mat-dot"></span> Evaluación Mecanografía <span class="mat-tag">Test</span></div>
+        <a href="https://classroom.google.com/c/ODY3NTUxNDgxNjUy/m/ODY3NTUxNDgxNzIx/details" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Evaluación Ofimática</span>
+          <span class="mat-tag">Test</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://classroom.google.com/c/ODY3NTUxNDgxNjUy/m/ODY3NTUxNDgxNzI5/details" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Evaluación Mecanografía</span>
+          <span class="mat-tag">Test</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
       </div>
       <div class="vcard-footer">
-        <a href="https://classroom.google.com/w/ODY3NTUxNDgxNjUy/t/all" target="_blank" class="classroom-btn">
+        <a href="https://classroom.google.com/w/ODY3NTUxNDgxNjUy/t/ODY3NTUxNDgxNjY3" target="_blank" class="classroom-btn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          Acceder al Classroom
+          Ver tema en Classroom
         </a>
       </div>
     </div>
@@ -444,23 +528,73 @@ footer {
       </div>
       <div class="vcard-materiales">
         <div class="mat-group-label">Recursos digitales</div>
-        <div class="mat-item"><span class="mat-dot"></span> Ecosistema digital búsqueda de empleo <span class="mat-tag">Guía</span></div>
-        <div class="mat-item"><span class="mat-dot"></span> Taller de empleabilidad <span class="mat-tag">Práctica</span></div>
-        <div class="mat-item"><span class="mat-dot"></span> Navega hacia el empleo <span class="mat-tag">Guía</span></div>
-        <div class="mat-item"><span class="mat-dot"></span> Certificados de Profesionalidad Lanbide <span class="mat-tag">Guía</span></div>
-        <div class="mat-item"><span class="mat-dot"></span> Simulador Lanbide <span class="mat-tag">Práctica</span></div>
+        <a href="https://sites.google.com/fprofesional.com/ecosistema-digital-en-la-bsque/inicio" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Ecosistema digital búsqueda de empleo</span>
+          <span class="mat-tag">Guía</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://sites.google.com/fprofesional.com/tallerdeempleabilidad/inicio" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Taller de empleabilidad</span>
+          <span class="mat-tag">Práctica</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://drive.google.com/file/d/1kRBLKJ3ers2KEIssNB2sbUM4LQy58f1B/view" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Navega hacia el empleo</span>
+          <span class="mat-tag">Guía</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://drive.google.com/file/d/1S37bAALhd7PrOjCb4KTF8rMli0jTrQpE/view" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Certificados de Profesionalidad Lanbide</span>
+          <span class="mat-tag">Guía</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://sites.google.com/fprofesional.com/simuladorlanbide/inicio" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Simulador Lanbide</span>
+          <span class="mat-tag">Práctica</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
         <div class="mat-group-label">Entrevista y CV</div>
-        <div class="mat-item"><span class="mat-dot"></span> Preparación Entrevista <span class="mat-tag">Práctica</span></div>
-        <div class="mat-item"><span class="mat-dot"></span> Adapta un CV a la oferta <span class="mat-tag">Práctica</span></div>
+        <a href="https://sites.google.com/fprofesional.com/preparaentrevista/inicio" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Preparación Entrevista</span>
+          <span class="mat-tag">Práctica</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://sites.google.com/fprofesional.com/adaptauncvalaoferta/inicio" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Adapta un CV a la oferta</span>
+          <span class="mat-tag">Práctica</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
         <div class="mat-group-label">Evaluaciones</div>
-        <div class="mat-item"><span class="mat-dot"></span> Evaluación Empleo parte 1 <span class="mat-tag">Test</span></div>
-        <div class="mat-item"><span class="mat-dot"></span> Evaluación Empleo parte 2 <span class="mat-tag">Test</span></div>
-        <div class="mat-item"><span class="mat-dot"></span> Cuestionario acceso Lanbide <span class="mat-tag">Test</span></div>
+        <a href="https://classroom.google.com/c/ODY3NTUxNDgxNjUy/m/ODY3NTUxNDgxNzYz/details" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Evaluación Empleo parte 1</span>
+          <span class="mat-tag">Test</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://classroom.google.com/c/ODY3NTUxNDgxNjUy/m/ODY3NTUxNDgxNzY3/details" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Evaluación Empleo parte 2</span>
+          <span class="mat-tag">Test</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://classroom.google.com/c/ODY3NTUxNDgxNjUy/m/ODY3NTUxNDgxNzcx/details" target="_blank" class="mat-item">
+          <span class="mat-dot"></span>
+          <span class="mat-name">Cuestionario acceso Lanbide</span>
+          <span class="mat-tag">Test</span>
+          <svg class="mat-ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
       </div>
       <div class="vcard-footer">
-        <a href="https://classroom.google.com/w/ODY3NTUxNDgxNjUy/t/all" target="_blank" class="classroom-btn">
+        <a href="https://classroom.google.com/w/ODY3NTUxNDgxNjUy/t/ODY3NTUxNDgxNjY4" target="_blank" class="classroom-btn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          Acceder al Classroom
+          Ver tema en Classroom
         </a>
       </div>
     </div>
@@ -480,7 +614,7 @@ footer {
         <div class="cal-day active" style="color:var(--email)">
           <div class="cal-day-date">Lun 15</div>
           <div class="cal-day-bar has-color"></div>
-          <div class="cal-day-text">Email · Manual Correo y Drive</div>
+          <div class="cal-day-text">Email · Recuperar contraseña + Manual Correo y Drive</div>
         </div>
         <div class="cal-day active" style="color:var(--email)">
           <div class="cal-day-date">Mar 16</div>
