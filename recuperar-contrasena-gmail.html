@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recuperar contraseña Gmail — Día 1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --indigo: #4f46e5;
+      --cyan: #06b6d4;
+      --indigo-light: #e0e7ff;
+      --cyan-light: #cffafe;
+    }
+    * { font-family: 'Inter', sans-serif; }
+
+    .gradient-header {
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    }
+    .gradient-section {
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    }
+    .step-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .highlight-box {
+      background: #e0e7ff;
+      border-left: 4px solid #4f46e5;
+      border-radius: 0 8px 8px 0;
+    }
+    .warning-box {
+      background: #fef9c3;
+      border-left: 4px solid #eab308;
+      border-radius: 0 8px 8px 0;
+    }
+    .tip-box {
+      background: #dcfce7;
+      border-left: 4px solid #16a34a;
+      border-radius: 0 8px 8px 0;
+    }
+    .danger-box {
+      background: #fee2e2;
+      border-left: 4px solid #dc2626;
+      border-radius: 0 8px 8px 0;
+    }
+
+    /* Google UI mockups */
+    .google-card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+      max-width: 400px;
+      margin: 0 auto;
+      padding: 40px 36px 32px;
+      border: 1px solid #e8eaed;
+    }
+    .google-logo {
+      text-align: center;
+      font-size: 30px;
+      font-weight: 400;
+      margin-bottom: 14px;
+    }
+    .g1 { color: #4285F4; }
+    .g2 { color: #EA4335; }
+    .g3 { color: #FBBC05; }
+    .g4 { color: #4285F4; }
+    .g5 { color: #34A853; }
+    .g6 { color: #EA4335; }
+
+    .google-title {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 400;
+      color: #202124;
+      margin-bottom: 8px;
+    }
+    .google-subtitle {
+      text-align: center;
+      font-size: 14px;
+      color: #5f6368;
+      margin-bottom: 28px;
+    }
+    .google-input {
+      width: 100%;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      padding: 14px 15px;
+      font-size: 16px;
+      color: #202124;
+      box-sizing: border-box;
+      margin-bottom: 4px;
+      font-family: 'Inter', sans-serif;
+    }
+    .google-input-label {
+      font-size: 12px;
+      color: #5f6368;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .google-btn-blue {
+      background: #1a73e8;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 10px 24px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: default;
+      letter-spacing: 0.25px;
+      font-family: 'Inter', sans-serif;
+    }
+    .google-link {
+      color: #1a73e8;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .google-chip {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #dadce0;
+      border-radius: 20px;
+      padding: 6px 14px;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .google-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #5f6368;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .google-option {
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: default;
+    }
+    .google-option.selected {
+      border-color: #1a73e8;
+      background: #f8f9ff;
+    }
+    .radio-outer {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #dadce0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .radio-outer.active {
+      border-color: #1a73e8;
+    }
+    .radio-inner {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #1a73e8;
+    }
+
+    /* Teléfono mockup */
+    .phone-wrap {
+      background: #1c1c1e;
+      border-radius: 26px;
+      padding: 8px;
+      max-width: 210px;
+      margin: 0 auto;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.28);
+    }
+    .phone-screen {
+      background: #f2f2f7;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .phone-status-bar {
+      background: white;
+      padding: 10px 16px 6px;
+      font-size: 10px;
+      color: #5f6368;
+      text-align: center;
+      font-weight: 500;
+    }
+    .sms-area {
+      padding: 12px;
+    }
+    .sms-sender {
+      font-size: 10px;
+      color: #5f6368;
+      margin-bottom: 6px;
+      text-align: center;
+      font-weight: 500;
+    }
+    .sms-bubble {
+      background: white;
+      border-radius: 14px 14px 14px 2px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #202124;
+      line-height: 1.5;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .sms-code {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a73e8;
+      text-align: center;
+      letter-spacing: 4px;
+      padding: 8px 0 4px;
+    }
+
+    /* Barra de progreso */
+    .progress-bar {
+      height: 4px;
+      border-radius: 2px;
+      background: #e8eaed;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: #34a853;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- CABECERA -->
+  <header class="gradient-header text-white py-12 px-6 text-center">
+    <div class="max-w-3xl mx-auto">
+      <p class="text-indigo-200 text-xs font-semibold uppercase tracking-widest mb-3">Competencias Digitales para el Empleo &mdash; Lección 1</p>
+      <h1 class="text-4xl font-bold mb-4">Recuperar tu contraseña de Gmail</h1>
+      <p class="text-indigo-100 text-lg max-w-xl mx-auto">Cuando no recuerdas la contraseña de tu cuenta, Google te permite recuperar el acceso usando el móvil que tienes asociado.</p>
+    </div>
+  </header>
+
+  <div class="max-w-3xl mx-auto px-5 py-10 space-y-8">
+
+    <!-- COMPROBACIÓN INICIAL -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+      <h2 class="text-xl font-bold text-gray-800 mb-5">Antes de empezar: comprueba que tienes esto</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+        <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-xl border border-gray-200">
+          <div class="w-5 h-5 mt-0.5 rounded border-2 border-indigo-500 flex-shrink-0 bg-white"></div>
+          <div>
+            <p class="font-semibold text-gray-800">Tu dirección de correo Gmail</p>
+            <p class="text-sm text-gray-500 mt-0.5">La que acaba en @gmail.com</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-xl border border-gray-200">
+          <div class="w-5 h-5 mt-0.5 rounded border-2 border-indigo-500 flex-shrink-0 bg-white"></div>
+          <div>
+            <p class="font-semibold text-gray-800">Tu móvil encendido y con cobertura</p>
+            <p class="text-sm text-gray-500 mt-0.5">Con el número asociado a la cuenta</p>
+          </div>
+        </div>
+      </div>
+      <div class="highlight-box p-4 text-sm text-indigo-800">
+        <strong>Si no tienes el móvil contigo o no recuerdas el correo,</strong> avisa al profesor antes de empezar. Al final de esta guía hay alternativas para ese caso.
+      </div>
+    </div>
+
+    <!-- PASO 1 -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+      <div class="flex items-center gap-4 mb-7">
+        <div class="step-badge">1</div>
+        <div>
+          <h3 class="text-lg font-bold text-gray-800">Abre el navegador y ve a Gmail</h3>
+          <p class="text-gray-500 text-sm">En la barra de direcciones escribe exactamente: <code class="bg-gray-100 px-2 py-0.5 rounded text-indigo-700 font-mono">gmail.com</code> y pulsa Enter</p>
+        </div>
+      </div>
+
+      <div class="google-card">
+        <div class="google-logo">
+          <span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g4">g</span><span class="g5">l</span><span class="g6">e</span>
+        </div>
+        <p class="google-title">Iniciar sesión</p>
+        <p class="google-subtitle">Usa tu cuenta de Google</p>
+        <input class="google-input" type="email" placeholder="Correo electrónico o teléfono" readonly />
+        <span class="google-input-label">¿Olvidaste tu dirección de correo electrónico?</span>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
+          <span class="google-link">Crear cuenta</span>
+          <button class="google-btn-blue">Siguiente</button>
+        </div>
+      </div>
+
+      <div class="tip-box p-4 mt-5 text-sm text-green-800">
+        <strong>Escribe tu correo completo</strong> incluyendo <em>@gmail.com</em>, por ejemplo: <code class="bg-green-100 px-1 rounded">tuNombre@gmail.com</code>. Luego pulsa <strong>Siguiente</strong>.
+      </div>
+    </div>
+
+    <!-- PASO 2 -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+      <div class="flex items-center gap-4 mb-7">
+        <div class="step-badge">2</div>
+        <div>
+          <h3 class="text-lg font-bold text-gray-800">Pulsa "¿Olvidaste la contraseña?"</h3>
+          <p class="text-gray-500 text-sm">Aparece debajo del campo donde se escribe la contraseña. No intentes adivinarla.</p>
+        </div>
+      </div>
+
+      <div class="google-card">
+        <div class="google-logo">
+          <span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g4">g</span><span class="g5">l</span><span class="g6">e</span>
+        </div>
+        <p class="google-title">Bienvenido/a</p>
+        <div class="google-chip">
+          <div class="google-avatar">A</div>
+          <span style="font-size:14px; color:#202124;">alumno@gmail.com</span>
+        </div>
+        <input class="google-input" type="password" placeholder="Introduce tu contraseña" readonly />
+        <div style="margin: 10px 0 20px;">
+          <span class="google-link" style="cursor:default; font-size:14px;">¿Olvidaste la contraseña?</span>
+        </div>
+        <div style="display:flex; justify-content:flex-end;">
+          <button class="google-btn-blue">Siguiente</button>
+        </div>
+      </div>
+
+      <div class="warning-box p-4 mt-5 text-sm text-yellow-900">
+        <strong>No intentes adivinar la contraseña varias veces.</strong> Si introduces demasiadas incorrectas seguidas, Google puede bloquear el acceso durante un tiempo.
+      </div>
+    </div>
+
+    <!-- PASO 3 -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+      <div class="flex items-center gap-4 mb-7">
+        <div class="step-badge">3</div>
+        <div>
+          <h3 class="text-lg font-bold text-gray-800">Google te pide verificar tu identidad</h3>
+          <p class="text-gray-500 text-sm">Aparecen varias opciones. Selecciona la del número de móvil.</p>
+        </div>
+      </div>
+
+      <div class="google-card">
+        <div class="google-logo">
+          <span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g4">g</span><span class="g5">l</span><span class="g6">e</span>
+        </div>
+        <p class="google-title" style="font-size:20px;">Verificar tu identidad</p>
+        <p class="google-subtitle" style="margin-bottom:20px;">alumno@gmail.com</p>
+
+        <div class="google-option selected">
+          <div class="radio-outer active"><div class="radio-inner"></div></div>
+          <div>
+            <p style="font-size:14px; color:#202124; font-weight:500;">Obtener un código de verificación</p>
+            <p style="font-size:12px; color:#5f6368; margin-top:2px;">Se enviará al número +34&nbsp;&bull;&bull;&bull;&nbsp;&bull;&bull;&bull;&nbsp;789</p>
+          </div>
+        </div>
+
+        <div class="google-option">
+          <div class="radio-outer"></div>
+          <div>
+            <p style="font-size:14px; color:#202124;">Código en el correo de recuperación</p>
+            <p style="font-size:12px; color:#5f6368; margin-top:2px;">a&bull;&bull;&bull;&bull;@hotmail.com</p>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; margin-top:16px;">
+          <button class="google-btn-blue">Enviar</button>
+        </div>
+      </div>
+
+      <div class="highlight-box p-4 mt-5 text-sm text-indigo-800">
+        Google muestra el número de móvil <strong>parcialmente oculto</strong> por seguridad (ej: +34 ••• ••• 789). Selecciona esa opción y pulsa <strong>"Enviar"</strong>. En unos segundos recibirás un SMS en tu móvil.
+      </div>
+    </div>
+
+    <!-- PASO 4 -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+      <div class="flex items-center gap-4 mb-7">
+        <div class="step-badge">4</div>
+        <div>
+          <h3 class="text-lg font-bold text-gray-800">Revisa el SMS en tu móvil</h3>
+          <p class="text-gray-500 text-sm">Google te envía un código de 6 dígitos por mensaje de texto. Coge el móvil.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <div class="phone-wrap">
+          <div class="phone-screen">
+            <div class="phone-status-bar">Mensajes &bull; Google</div>
+            <div class="sms-area">
+              <div class="sms-sender">Google &mdash; ahora</div>
+              <div class="sms-bubble">
+                G-<strong>847293</strong> es tu código de verificación de Google. No lo compartas con nadie.
+                <div class="sms-code">847293</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="danger-box p-4 text-sm text-red-900">
+            <strong>Nunca compartas este código</strong> con nadie, ni con personas que digan ser de Google, soporte técnico o el banco. Es solo para ti.
+          </div>
+          <div class="warning-box p-4 text-sm text-yellow-900">
+            El código <strong>caduca en pocos minutos</strong>. Intrúcelo rápido en el ordenador.
+          </div>
+          <p class="text-sm text-gray-500">Si no llega el SMS en 1 minuto, comprueba que el móvil tiene cobertura y que no está en modo avión.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASO 5 -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+      <div class="flex items-center gap-4 mb-7">
+        <div class="step-badge">5</div>
+        <div>
+          <h3 class="text-lg font-bold text-gray-800">Introduce el código en el ordenador</h3>
+          <p class="text-gray-500 text-sm">Escribe los 6 dígitos tal como aparecen en el SMS.</p>
+        </div>
+      </div>
+
+      <div class="google-card">
+        <div class="google-logo">
+          <span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g4">g</span><span class="g5">l</span><span class="g6">e</span>
+        </div>
+        <p class="google-title" style="font-size:20px;">Introduce el código</p>
+        <p class="google-subtitle">Se ha enviado un código de 6&nbsp;dígitos a +34&nbsp;&bull;&bull;&bull;&nbsp;&bull;&bull;&bull;&nbsp;789</p>
+        <input class="google-input" type="text" placeholder="_ _ _ _ _ _" style="letter-spacing:8px; font-size:22px; text-align:center; font-weight:600;" readonly />
+        <p style="font-size:12px; color:#5f6368; margin-top:8px; text-align:center;">
+          ¿No has recibido el código? <span class="google-link" style="cursor:default;">Volver a enviar</span>
+        </p>
+        <div style="display:flex; justify-content:flex-end; margin-top:20px;">
+          <button class="google-btn-blue">Siguiente</button>
+        </div>
+      </div>
+
+      <div class="tip-box p-4 mt-5 text-sm text-green-800">
+        Escribe solo los números, sin espacios ni guiones. Si te equivocas, borra y vuelve a escribir.
+      </div>
+    </div>
+
+    <!-- PASO 6 -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+      <div class="flex items-center gap-4 mb-7">
+        <div class="step-badge">6</div>
+        <div>
+          <h3 class="text-lg font-bold text-gray-800">Crea una nueva contraseña</h3>
+          <p class="text-gray-500 text-sm">Escríbela dos veces para confirmar que es correcta. Que sea segura y fácil de recordar para ti.</p>
+        </div>
+      </div>
+
+      <div class="google-card">
+        <div class="google-logo">
+          <span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g4">g</span><span class="g5">l</span><span class="g6">e</span>
+        </div>
+        <p class="google-title" style="font-size:20px;">Crear contraseña</p>
+        <p class="google-subtitle">Crea una contraseña segura que no uses en otros sitios web</p>
+        <div style="margin-bottom:14px;">
+          <input class="google-input" type="password" placeholder="Nueva contraseña" readonly />
+        </div>
+        <input class="google-input" type="password" placeholder="Confirmar nueva contraseña" readonly />
+        <div style="margin-top:12px;">
+          <p style="font-size:12px; color:#5f6368; margin-bottom:4px;">Nivel de seguridad:</p>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width:75%;"></div>
+          </div>
+          <p style="font-size:12px; color:#34a853; margin-top:4px; font-weight:500;">Segura</p>
+        </div>
+        <div style="display:flex; justify-content:flex-end; margin-top:22px;">
+          <button class="google-btn-blue">Guardar contraseña</button>
+        </div>
+      </div>
+
+      <!-- Reglas de contraseña -->
+      <div class="mt-6 bg-gray-50 rounded-xl p-6 border border-gray-200">
+        <h4 class="font-semibold text-gray-700 mb-4">Como crear una buena contraseña</h4>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm mb-4">
+          <div class="flex items-center gap-2 text-green-700">
+            <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            Al menos 8 caracteres
+          </div>
+          <div class="flex items-center gap-2 text-green-700">
+            <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            Letras mayúsculas y minúsculas
+          </div>
+          <div class="flex items-center gap-2 text-green-700">
+            <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            Al menos un número
+          </div>
+          <div class="flex items-center gap-2 text-green-700">
+            <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            Un símbolo: ! @ # $ % &amp;
+          </div>
+          <div class="flex items-center gap-2 text-red-600">
+            <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+            No uses tu nombre ni fecha de nacimiento
+          </div>
+          <div class="flex items-center gap-2 text-red-600">
+            <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+            No uses la misma contraseña en otros sitios
+          </div>
+        </div>
+        <div class="tip-box p-4 text-sm text-green-800">
+          <strong>Truco:</strong> Usa una frase corta que solo tú conozcas y añade números y símbolos: <code class="bg-green-100 px-1 py-0.5 rounded font-mono">Cursos2026!</code> o <code class="bg-green-100 px-1 py-0.5 rounded font-mono">Bilbao#Empleo</code> — fácil de recordar y muy segura.
+        </div>
+      </div>
+    </div>
+
+    <!-- PASO 7 - Éxito -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+      <div class="flex items-center gap-4 mb-7">
+        <div class="step-badge">7</div>
+        <div>
+          <h3 class="text-lg font-bold text-gray-800">¡Ya tienes acceso a tu cuenta!</h3>
+          <p class="text-gray-500 text-sm">Google confirma que la contraseña ha sido actualizada correctamente.</p>
+        </div>
+      </div>
+
+      <div class="google-card" style="text-align:center;">
+        <div style="width:64px; height:64px; background:#e6f4ea; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 20px;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" fill="#34a853"/>
+            <path d="M7 12.5l3.5 3.5 6.5-7" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p style="font-size:22px; font-weight:400; color:#202124; margin-bottom:8px;">Contraseña cambiada</p>
+        <p style="font-size:14px; color:#5f6368; margin-bottom:24px;">Tu cuenta está protegida. Ahora ya puedes entrar a Gmail y al Classroom del curso.</p>
+        <button class="google-btn-blue" style="width:100%; padding:12px;">Continuar a Gmail</button>
+      </div>
+
+      <div class="tip-box p-4 mt-5 text-sm text-green-800">
+        <strong>Importante:</strong> Apunta la nueva contraseña en un lugar seguro en casa. En el bloque 4 de este curso aprenderemos a usar un gestor de contraseñas para no tener que recordarlas.
+      </div>
+    </div>
+
+    <!-- SEPARADOR: ALTERNATIVAS -->
+    <div class="gradient-section rounded-2xl p-7 text-white">
+      <h2 class="text-xl font-bold mb-1">¿Y si no tengo el móvil a mano?</h2>
+      <p class="text-indigo-200 text-sm">Alternativas cuando el SMS no es una opción</p>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+      <div class="space-y-5">
+
+        <div class="flex items-start gap-4 p-5 bg-gray-50 rounded-xl border border-gray-200">
+          <div class="w-9 h-9 rounded-full bg-indigo-100 flex items-center justify-center flex-shrink-0 font-bold text-indigo-600">A</div>
+          <div>
+            <p class="font-semibold text-gray-800">Correo de recuperación</p>
+            <p class="text-sm text-gray-600 mt-1">Si al crear la cuenta configuraste un correo de recuperación (por ejemplo un Hotmail u otro Gmail), Google puede enviar el código allí. Esa opción aparece en el paso 3 junto a la del móvil.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-5 bg-gray-50 rounded-xl border border-gray-200">
+          <div class="w-9 h-9 rounded-full bg-indigo-100 flex items-center justify-center flex-shrink-0 font-bold text-indigo-600">B</div>
+          <div>
+            <p class="font-semibold text-gray-800">Responder preguntas de seguridad</p>
+            <p class="text-sm text-gray-600 mt-1">En cuentas creadas hace años puede aparecer la opción de responder las preguntas de seguridad que se configuraron al registrarse (nombre de mascota, ciudad de nacimiento, etc.).</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-5 bg-gray-50 rounded-xl border border-gray-200">
+          <div class="w-9 h-9 rounded-full bg-indigo-100 flex items-center justify-center flex-shrink-0 font-bold text-indigo-600">C</div>
+          <div>
+            <p class="font-semibold text-gray-800">Formulario de recuperación de cuenta de Google</p>
+            <p class="text-sm text-gray-600 mt-1">Si ninguna opción anterior funciona, Google ofrece un formulario donde puedes demostrar que eres el propietario de la cuenta respondiendo preguntas sobre su historial. El proceso puede tardar entre 3 y 5 días hábiles y no garantiza el acceso.</p>
+            <p class="text-xs text-indigo-600 mt-2 font-mono font-medium">accounts.google.com/signin/recovery</p>
+          </div>
+        </div>
+
+        <div class="warning-box p-4 text-sm text-yellow-900">
+          <strong>Si ninguna opción funciona:</strong> lo más práctico es <strong>crear una cuenta nueva</strong> desde cero en gmail.com. Es gratis y tarda menos de 5 minutos. El profesor puede ayudarte en el siguiente bloque del curso.
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SEPARADOR: SECCIÓN PROFESOR -->
+    <div class="gradient-section rounded-2xl p-7 text-white">
+      <h2 class="text-xl font-bold mb-1">Guía rápida para el profesor o profesora</h2>
+      <p class="text-indigo-200 text-sm">Diagnostica el caso de cada alumno en menos de 1 minuto</p>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 mb-4">
+      <div class="space-y-6">
+
+        <div class="border-l-4 border-indigo-500 pl-5">
+          <p class="font-semibold text-gray-800 mb-2">Pregunta 1: ¿Sabes cuál es tu dirección de correo?</p>
+          <div class="text-sm text-gray-600 space-y-1">
+            <p><span class="inline-block w-6 font-bold text-green-600">Si</span> → continuar con la guía desde el paso 1</p>
+            <p><span class="inline-block w-6 font-bold text-red-500">No</span> → buscar el correo: mirar en el móvil si tiene la app Gmail con sesión abierta. O ir a Ajustes del móvil → Cuentas → Google. O buscar en el historial del navegador del ordenador de casa.</p>
+          </div>
+        </div>
+
+        <div class="border-l-4 border-indigo-500 pl-5">
+          <p class="font-semibold text-gray-800 mb-2">Pregunta 2: ¿Tienes el móvil con el número asociado a la cuenta?</p>
+          <div class="text-sm text-gray-600 space-y-1">
+            <p><span class="inline-block w-6 font-bold text-green-600">Si</span> → flujo normal, pasos 1 al 7</p>
+            <p><span class="inline-block w-6 font-bold text-red-500">No</span> → probar alternativa A (correo de recuperación). Si tampoco → alternativa C (formulario) o cuenta nueva.</p>
+          </div>
+        </div>
+
+        <div class="border-l-4 border-indigo-500 pl-5">
+          <p class="font-semibold text-gray-800 mb-2">Pregunta 3: El código SMS no llega. ¿Qué hago?</p>
+          <div class="text-sm text-gray-600 space-y-1">
+            <p>1. Comprobar que el móvil tiene cobertura (no modo avión)</p>
+            <p>2. Esperar 60 segundos y pulsar "Volver a enviar"</p>
+            <p>3. Desactivar el Wi-Fi del móvil (a veces interfiere con los SMS)</p>
+            <p>4. Comprobar si hay filtro de spam activado en la app de Mensajes</p>
+            <p>5. Si aun así no llega, el número asociado puede no ser el actual → usar alternativa A o C</p>
+          </div>
+        </div>
+
+        <div class="tip-box p-5 text-sm text-green-800">
+          <p class="font-semibold mb-2">Consejo para el final de la clase</p>
+          Aprovecha que todos han accedido a su cuenta para que <strong>añadan un número de móvil y un correo de recuperación actualizados</strong> en: <span class="font-mono text-xs bg-green-100 px-1 py-0.5 rounded">myaccount.google.com → Seguridad → Formas de verificar tu identidad</span>. Así evitamos este problema el próximo día.
+        </div>
+
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="text-center text-gray-400 text-xs py-6">
+      Competencias Digitales para el Empleo &mdash; Zabaltzen-Sartu &bull; 2026
+    </footer>
+
+  </div>
+</body>
+</html>
